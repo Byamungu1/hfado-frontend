@@ -36,7 +36,7 @@
   :root {
     --text: #9ca3af;
     --text-h: #f3f4f6;
-    --bg: #16171d;
+    --bg: #101114;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent: #c084fc;
@@ -110,4 +110,74 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+@theme {
+  /* =========================================================================
+     1. AQUACULTURE & WATER PALETTE (Ponds, Lakes, Clean Water, Marine UI)
+     ========================================================================= */
+  --color-aqua-50: #ecfeff;
+  --color-aqua-100: #cffafe;
+  --color-aqua-200: #a5f3fc;
+  --color-aqua-300: #67e8f9;
+  --color-aqua-400: #22d3ee;
+  --color-aqua-500: #06b6d4;
+  --color-aqua-600: #0891b2;   /* Primary interactive / water links & accents */
+  --color-aqua-700: #0e7490;   /* Strong headings & active buttons */
+  --color-aqua-800: #155e75;   /* Deep pond / reservoir headers */
+  --color-aqua-900: #164e63;   /* Dark aquatic surface */
+  --color-aqua-950: #083344;   /* Deepest abyss / high-contrast dark mode */
+
+  /* =========================================================================
+     2. AGRICULTURE & CROP PALETTE (Growth, Canopy, Sustainable Farming)
+     ========================================================================= */
+  --color-leaf-50: #f0fdf4;
+  --color-leaf-100: #dcfce7;
+  --color-leaf-200: #bbf7d0;
+  --color-leaf-300: #86efac;
+  --color-leaf-400: #4ade80;
+  --color-leaf-500: #22c55e;
+  --color-leaf-600: #16a34a;   /* Primary brand / CTA buttons & healthy indicators */
+  --color-leaf-700: #15803d;   /* Hover states & primary navigation accents */
+  --color-leaf-800: #166534;   /* Rich foliage banners */
+  --color-leaf-900: #14532d;   /* Deep forest / dark surface */
+  --color-leaf-950: #052e16;
+
+  /* =========================================================================
+     3. HARVEST & WARMTH ACCENT (Grain, Sun, Poultry/Feed, Callouts)
+     ========================================================================= */
+  --color-harvest-50: #fffbeb;
+  --color-harvest-100: #fef3c7;
+  --color-harvest-200: #fde68a;
+  --color-harvest-300: #fcd34d;
+  --color-harvest-400: #fbbf24;
+  --color-harvest-500: #f59e0b; /* Warm secondary accent / highlights / badges */
+  --color-harvest-600: #d97706; /* High-contrast amber text & buttons */
+  --color-harvest-700: #b45309;
+  --color-harvest-800: #92400e;
+  --color-harvest-900: #78350f;
+  --color-harvest-950: #451a03;
+
+  /* =========================================================================
+     4. SOIL & EARTH NEUTRALS (Page Backgrounds, Cards, Borders, Typography)
+     ========================================================================= */
+  --color-soil-50: #fafaf9;    /* Soft daylight page background */
+  --color-soil-100: #f5f5f4;   /* Secondary surface / subtle cards */
+  --color-soil-200: #e7e5e4;   /* Dividers & card borders */
+  --color-soil-300: #d6d3d1;   /* Input borders & disabled states */
+  --color-soil-400: #a8a29e;   /* Muted placeholders & icons */
+  --color-soil-500: #78716c;   /* Secondary captions / metadata */
+  --color-soil-600: #57534e;   /* Body copy secondary text */
+  --color-soil-700: #44403c;   /* Strong subheadings */
+  --color-soil-800: #292524;   /* Primary readable body text */
+  --color-soil-900: #1c1917;   /* Dark charcoal surfaces & primary headings */
+  --color-soil-950: #0c0a09;   /* Near-black ink */
+
+  /* =========================================================================
+     5. SEMANTIC & MONITORING STATUS (Water Quality, Alerts, Yield Health)
+     ========================================================================= */
+  --color-optimal: #15803d;    /* Healthy stock / optimal pH & dissolved oxygen */
+  --color-caution: #d97706;    /* Watch threshold / feed reorder alert */
+  --color-critical: #dc2626;   /* Disease alert / urgent water or power issue */
+  --color-info: #0284c7;       /* Weather / sensor / schedule notices */
 }
