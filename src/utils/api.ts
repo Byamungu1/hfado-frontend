@@ -1,11 +1,12 @@
-import axios, { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+import axios from  'axios';
+import type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import * as SecureStore from './storage';
 
-const RAW_BASE_URL: string = import.meta.env.VITE_API_URL || 'https://shop.mycompeta.online/api/'; //'http://10.246.155.42:8000/api/'  //
+const RAW_BASE_URL: string = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/'; //'http://10.246.155.42:8000/api/'  //
 
 const BASE_URL: string = RAW_BASE_URL.replace(/\/?$/, '/');
 
-if (__DEV__) {
+if (import.meta.env.DEV) {
   console.log('API base URL:', BASE_URL);
 }
 
@@ -62,7 +63,7 @@ const refreshAccessToken = async (): Promise<string> => {
       throw new Error('No refresh token available');
     }
 
-    const response = await axios.post(`${BASE_URL}auth/refresh/`, {
+    const response = await axios.post(`${BASE_URL}token/refresh/`, {
       refresh: refreshToken,
     });
 
@@ -82,7 +83,7 @@ const refreshAccessToken = async (): Promise<string> => {
 const logout = async () => {
   await SecureStore.deleteItemAsync('access_token');
   await SecureStore.deleteItemAsync('refresh_token');
-  authEvents.emit('logout');
+  // authEvents.emit('logout'); // TODO: Implement auth event emitter if needed
 };
 
 /**
@@ -97,7 +98,7 @@ api.interceptors.response.use(
     // 🔴 1. EXCLUDE AUTH ENDPOINTS FROM TOKEN REFRESH
     // If the request came from login or refresh routes, do NOT attempt to refresh.
     const isAuthRoute =
-      requestUrl.includes('auth/login/') || requestUrl.includes('auth/refresh/');
+      requestUrl.includes('token/') || requestUrl.includes('auth/');
 
     // Check if error is 401 Unauthorized, not an auth route, and not already retried
     if (error.response?.status === 401 && !isAuthRoute && !originalRequest._retry) {

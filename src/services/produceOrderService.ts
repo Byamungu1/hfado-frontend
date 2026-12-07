@@ -1,17 +1,5 @@
 import api from '../utils/api';
-
-export interface ProduceOrder {
-  id: number;
-  produce_item_id: number;
-  buyer_name: string;
-  buyer_email: string;
-  buyer_phone: string;
-  quantity: number;
-  delivery_notes: string;
-  status: string;
-  created_at: string;
-  updated_at: string;
-}
+import type { ProduceOrder } from './types';
 
 export const produceOrderService = {
   getAll: async (): Promise<ProduceOrder[]> => {

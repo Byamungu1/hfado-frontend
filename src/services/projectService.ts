@@ -1,19 +1,5 @@
 import api from '../utils/api';
-
-export interface Project {
-  id: number;
-  title: string;
-  slug: string;
-  status: string;
-  department: string;
-  summary: string;
-  objective: string;
-  funding_needed_kes: number | null;
-  funding_progress_notes: string;
-  cover_image_url: string;
-  created_at: string;
-  updated_at: string;
-}
+import type { Project } from './types';
 
 export const projectService = {
   getAll: async (): Promise<Project[]> => {

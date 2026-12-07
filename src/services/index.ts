@@ -1,9 +1,9 @@
-export { userService, User } from './userService';
-export { produceItemService, ProduceItem } from './produceItemService';
-export { projectService, Project } from './projectService';
-export { produceOrderService, ProduceOrder } from './produceOrderService';
-export { contactInquiryService, ContactInquiry } from './contactInquiryService';
-export { aboutUsService, AboutUs } from './aboutUsService';
-export { departmentService, Department } from './departmentService';
-export { teamMemberService, TeamMember } from './teamMemberService';
-export { contactUsService, ContactUs } from './contactUsService';
+export { userService} from './userService';
+export { produceItemService} from './produceItemService';
+export { projectService} from './projectService';
+export { produceOrderService} from './produceOrderService';
+export { contactInquiryService} from './contactInquiryService';
+export { aboutUsService} from './aboutUsService';
+export { departmentService} from './departmentService';
+export { teamMemberService} from './teamMemberService';
+export { contactUsService} from './contactUsService';

@@ -1,6 +1,12 @@
 import { Link } from 'react-router-dom'
+import { aboutUsService } from '../services'
+import { useFetch } from '../components/hooks/useApi';
 
 const HomePage = () => {
+
+  const {data: aboutUsData, loading, error} = useFetch(aboutUsService.getAll());
+
+  console.log('about us data', aboutUsData)
   return (
     <div className="container mx-auto px-4 py-5">
       {/* Hero Banner */}

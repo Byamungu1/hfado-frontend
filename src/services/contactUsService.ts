@@ -1,14 +1,5 @@
 import api from '../utils/api';
-
-export interface ContactUs {
-  id: number;
-  address: string;
-  phone_number: string;
-  email: string;
-  facebook_url: string;
-  instagram_url: string;
-  linkedin_url: string;
-}
+import type { ContactUs } from './types';
 
 export const contactUsService = {
   getAll: async (): Promise<ContactUs[]> => {

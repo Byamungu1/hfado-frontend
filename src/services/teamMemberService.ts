@@ -1,16 +1,5 @@
 import api from '../utils/api';
-
-export interface TeamMember {
-  id: number;
-  name: string;
-  slug: string;
-  role: string;
-  department_id: number;
-  bio: string;
-  profile_image_url: string;
-  created_at: string;
-  updated_at: string;
-}
+import type { TeamMember } from './types';
 
 export const teamMemberService = {
   getAll: async (): Promise<TeamMember[]> => {

@@ -1,17 +1,5 @@
 import api from '../utils/api';
-
-export interface AboutUs {
-  id: number;
-  history: string;
-  slug: string;
-  mission: string;
-  vision: string;
-  coreValues: string[];
-  revenueSources: string[];
-  reinvestmentAreas: string[];
-  created_at: string;
-  updated_at: string;
-}
+import type { AboutUs } from './types';
 
 export const aboutUsService = {
   getAll: async (): Promise<AboutUs[]> => {
@@ -28,6 +16,7 @@ export const aboutUsService = {
     const response = await api.post<AboutUs>('/about-us/', aboutUsData);
     return response.data;
   },
+
 
   update: async (id: number, aboutUsData: Partial<AboutUs>): Promise<AboutUs> => {
     const response = await api.put<AboutUs>(`/about-us/${id}/`, aboutUsData);

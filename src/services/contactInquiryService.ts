@@ -1,16 +1,5 @@
 import api from '../utils/api';
-
-export interface ContactInquiry {
-  id: number;
-  sender_name: string;
-  sender_contact: string;
-  organization: string | null;
-  inquiry_type: string;
-  project_id: number | null;
-  message: string;
-  is_resolved: boolean;
-  created_at: string;
-}
+import type { ContactInquiry } from './types';
 
 export const contactInquiryService = {
   getAll: async (): Promise<ContactInquiry[]> => {
