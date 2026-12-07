@@ -1,24 +1,54 @@
-import { useState } from 'react'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import './App.css'
 
 import NavBar from './components/common/NavBar'
+import Footer from './components/common/Footer'
+import HomePage from './pages/HomePage'
+import AboutUs from './pages/AboutUs'
+import Produce from './pages/Produce'
+import ProductDetail from './pages/ProductDetail'
+import Projects from './pages/Projects'
+import ProjectDetailPage from './pages/ProjectDetail'
+import Contact from './pages/Contact'
+import logo from './assets/logo.png'
+import socialMedia from './components/common/SocialMedia'
 
 function App() {
-  const [count, setCount] = useState(10)
-
- return (
-  <div className="pb-16 md:pl-56 md:pb-0 bg-soil-50 min-h-screen">
-    <NavBar />
-    <div className="md:hidden fixed top-0 left-0 w-41 text-leaf-700 flex shrink-0 items-center justify-center">
-          <h1 className="text-2xl font-bold text-leaf-700!">
-            HFADO
-          </h1>
+  return (
+    <Router>
+      <div className="flex flex-col min-h-screen">
+        <NavBar />
+        <div className="md:hidden px-4 w-full fixed top-0 py-3 left-0 text-leaf-700 flex shrink-0 items-center flex-row justify-between bg-soil-50 z-40">
+          <div className="flex items-center gap-2">
+            <img
+              src={logo}
+              alt="HFADO Logo"
+              className="w-15 h-15 object-contain"
+            />
+            
+          </div>
+          <div className="text-xl flex flex-row items-center gap-2 font-bold text-leaf-700">
+              {socialMedia.instagram()}
+              {socialMedia.facebook()}
+              {socialMedia.linkedin()}
+            </div>
         </div>
-    <div className="mt-20 md:mt-5 container mx-auto px-4 py-8">
-      <p className="text-4xl font-bold text-soil-900 mb-4">Welcome to HFADO</p>
-      <p className="text-soil-700">Your hub for aquaculture and agriculture solutions.</p>
-    </div>
-    </div>
+        <div className="flex-1 md:ml-56 bg-soil-50">
+          <div className="pt-20 md:pt-0 pb-20 md:pb-0 min-h-screen">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutUs />} />
+              <Route path="/produce" element={<Produce />} />
+              <Route path="/produce/:id" element={<ProductDetail />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
