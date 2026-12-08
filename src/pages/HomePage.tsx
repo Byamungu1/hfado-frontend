@@ -103,10 +103,10 @@ const HomePage = () => {
                   <img src={project.cover_image_url} alt={project.title} className="h-32 bg-soil-200 flex items-center justify-center">
                   
                   </img>
-                  <div className="p-4">
-                    <h4 className="font-semibold text-soil-900 mb-2">{project.title}</h4>
+                  <div className="p-4 flex-col flex gap-2">
+                    <p className="font-semibold text-soil-900 mb-2">{project.title}</p>
                     <div className="bg-leaf-600 p-1 rounded-sm flex absolute top-2 right-2 justify-between items-center mb-3">
-                      <span className="text-green-600 text-white text-[0.7rem] font-bold">{project.funded}% Funded</span>
+                      <span className="text-green-600 text-white text-[0.7rem] font-bold">{project.percentage_funded ? project.percentage_funded.toFixed(2) + '% Funded' : 'Waiting funding'}</span>
                     </div>
                     <Link
                       to={`/projects/${project.id}`}
@@ -127,10 +127,10 @@ const HomePage = () => {
                   <img src={project.cover_image_url} alt={project.title} className="h-32 bg-soil-200 flex items-center justify-center">
                     
                   </img>
-                  <div className="p-4">
-                    <h4 className="font-semibold text-soil-900 mb-2">{project.title}</h4>
+                  <div className="p-4 flex-col flex gap-2">
+                    <p className="font-semibold text-soil-900 mb-2">{project.title}</p>
                     <div className="bg-orange-600 p-1 rounded-sm flex absolute top-2 right-2 justify-between items-center mb-3">
-                      <span className="text-white text-[0.7rem] font-bold">{project.funded}% Funded</span>
+                      <span className="text-white text-[0.7rem] font-bold">{project.percentage_funded ? project.percentage_funded.toFixed(2) + '% Funded' : 'Waiting Funding'}</span>
                     </div>
                     <Link
                       to={`/projects/${project.id}`}

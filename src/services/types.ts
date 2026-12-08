@@ -41,6 +41,7 @@ export interface Project {
   funding_needed_kes: number | null;
   funding_progress_notes: string;
   cover_image_url: string;
+  percentage_funded: number;
   created_at: string;
   updated_at: string;
 }
