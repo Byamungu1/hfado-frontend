@@ -4,6 +4,7 @@ import type { AboutUs } from './types';
 export const aboutUsService = {
   getAll: async (): Promise<AboutUs[]> => {
     const response = await api.get<AboutUs[]>('/about-us/');
+    console.log('🔄 [aboutUsService] Fetched About Us data:', response.data);
     return response.data;
   },
 

@@ -1,176 +1,54 @@
 import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
+import { produceItemService, produceOrderService } from '../services'
+import { useFetch } from '../components/hooks/useApi'
+import { useEffect } from 'react'
+import type { ProduceItem } from '../services/types'
 
-const products = [
-  {
-    id: 1,
-    name: 'Fresh Tomatoes',
-    category: 'Vegetables',
-    price: 150,
-    unit: 'kg',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Locally grown, vine-ripened tomatoes perfect for salads and cooking. Organic farming practices used.',
-    image: 'tomatoes'
-  },
-  {
-    id: 2,
-    name: 'Organic Lettuce',
-    category: 'Vegetables',
-    price: 80,
-    unit: 'head',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Fresh, crisp organic lettuce grown without pesticides. Great for salads and sandwiches.',
-    image: 'lettuce'
-  },
-  {
-    id: 3,
-    name: 'Sweet Potatoes',
-    category: 'Vegetables',
-    price: 120,
-    unit: 'kg',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-14',
-    description: 'Sweet, nutritious sweet potatoes harvested from our community gardens.',
-    image: 'sweet-potatoes'
-  },
-  {
-    id: 4,
-    name: 'Fresh Carrots',
-    category: 'Vegetables',
-    price: 100,
-    unit: 'kg',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Crunchy, sweet carrots perfect for snacking or cooking. Grown using sustainable methods.',
-    image: 'carrots'
-  },
-  {
-    id: 5,
-    name: 'Tilapia Fingerlings',
-    category: 'Fingerlings & Fish',
-    price: 50,
-    unit: 'piece',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Healthy tilapia fingerlings for your fish farming needs. Disease-free and well-fed.',
-    image: 'fingerlings'
-  },
-  {
-    id: 6,
-    name: 'Fresh Tilapia',
-    category: 'Fingerlings & Fish',
-    price: 400,
-    unit: 'kg',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Freshly harvested tilapia from our aquaculture ponds. High protein, sustainably raised.',
-    image: 'tilapia'
-  },
-  {
-    id: 7,
-    name: 'Whole Chicken',
-    category: 'Chicken',
-    price: 650,
-    unit: 'bird',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Free-range whole chicken, ethically raised. Fresh and flavorful.',
-    image: 'chicken'
-  },
-  {
-    id: 8,
-    name: 'Chicken Thighs',
-    category: 'Chicken',
-    price: 350,
-    unit: 'kg',
-    stock: 'Low Stock',
-    inStock: true,
-    lastUpdated: '2025-01-14',
-    description: 'Tender chicken thighs, perfect for grilling or roasting.',
-    image: 'chicken-thighs'
-  },
-  {
-    id: 9,
-    name: 'Farm Fresh Eggs',
-    category: 'Eggs',
-    price: 450,
-    unit: 'tray (30)',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Fresh farm eggs from free-range chickens. Rich in nutrients and flavor.',
-    image: 'eggs'
-  },
-  {
-    id: 10,
-    name: 'Boiled Eggs',
-    category: 'Eggs',
-    price: 20,
-    unit: 'piece',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-15',
-    description: 'Perfectly boiled eggs, ready to eat. Great for quick meals.',
-    image: 'boiled-eggs'
-  },
-  {
-    id: 11,
-    name: 'Local Goat',
-    category: 'Goats',
-    price: 8000,
-    unit: 'animal',
-    stock: 'In Stock',
-    inStock: true,
-    lastUpdated: '2025-01-13',
-    description: 'Healthy local goats for breeding or meat. Well-fed and disease-free.',
-    image: 'goat'
-  },
-  {
-    id: 12,
-    name: 'Goat Meat',
-    category: 'Goats',
-    price: 600,
-    unit: 'kg',
-    stock: 'Out of Stock',
-    inStock: false,
-    lastUpdated: '2025-01-12',
-    description: 'Fresh goat meat, lean and flavorful. Locally sourced.',
-    image: 'goat-meat'
-  },
-]
-
-const OrderModal = ({ isOpen, onClose, product }) => {
+const OrderModal = ({ isOpen, onClose, product }: {isOpen: boolean; onClose: () => void; product: ProduceItem}) => {
   const [formData, setFormData] = useState({
     buyerName: '',
+    buyerEmail: '',
     phone: '',
     quantity: 1,
     pickupDelivery: 'pickup'
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   if (!isOpen) return null
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Order submitted:', { ...formData, productId: product.id })
-    alert('Order submitted successfully! We will contact you shortly.')
-    onClose()
+    setIsSubmitting(true)
+
+    try {
+      await produceOrderService.create({
+        produce_item_id: product.id,
+        buyer_name: formData.buyerName,
+        buyer_email: formData.buyerEmail,
+        buyer_phone: formData.phone,
+        quantity: formData.quantity,
+        delivery_notes: formData.pickupDelivery === 'delivery' ? 'Delivery requested' : 'Pickup at HFADO Center',
+        status: 'new'
+      })
+      alert('Order submitted successfully! We will contact you shortly.')
+      onClose()
+    } catch (error) {
+      console.error('Error submitting order:', error)
+      alert('There was an error submitting your order. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
+
+  console.log('Order Modal - Product:', product)
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-soil-900">Place Order</h2>
+            <p className="text-2xl font-bold text-soil-900">Place Order</p>
             <button
               onClick={onClose}
               className="text-soil-500 hover:text-soil-700 text-2xl"
@@ -179,9 +57,12 @@ const OrderModal = ({ isOpen, onClose, product }) => {
             </button>
           </div>
 
-          <div className="bg-leaf-50 rounded-lg p-4 mb-6">
-            <h3 className="font-semibold text-leaf-700 mb-1">{product.name}</h3>
+          <div className="bg-leaf-50 flex gap-3 rounded-lg p-4 mb-6">
+            <img src={product.image_url} alt={product.name} className="w-30 h-20 object-cover rounded-lg mb-3" />
+            <div>
+            <p className="font-semibold text-leaf-700 mb-1">{product.name}</p>
             <p className="text-leaf-600 font-bold">KES {product.price.toLocaleString()} / {product.unit}</p>
+          </div>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -196,6 +77,20 @@ const OrderModal = ({ isOpen, onClose, product }) => {
                 onChange={(e) => setFormData({ ...formData, buyerName: e.target.value })}
                 className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none"
                 placeholder="Enter your name"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-soil-700 mb-1">
+                Email *
+              </label>
+              <input
+                type="email"
+                required
+                value={formData.buyerEmail}
+                onChange={(e) => setFormData({ ...formData, buyerEmail: e.target.value })}
+                className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none"
+                placeholder="Enter your email"
               />
             </div>
 
@@ -262,14 +157,14 @@ const OrderModal = ({ isOpen, onClose, product }) => {
 
             <button
               type="submit"
-              disabled={!product.inStock}
+              disabled={!product.stock_status || isSubmitting}
               className={`w-full py-3 rounded-lg font-semibold transition-colors ${
-                product.inStock
+                product.stock_status === 'in_stock'
                   ? 'bg-leaf-600 text-white hover:bg-leaf-700'
                   : 'bg-soil-300 text-soil-500 cursor-not-allowed'
-              }`}
+              } disabled:opacity-50`}
             >
-              {product.inStock ? 'Submit Order' : 'Out of Stock'}
+              {isSubmitting ? 'Submitting...' : product.stock_status === 'in_stock' ? 'Submit Order' : 'Out of Stock'}
             </button>
           </form>
         </div>
@@ -282,8 +177,40 @@ const ProductDetail = () => {
   const { id } = useParams()
   const navigate = useNavigate()
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false)
+  const { data: product, loading, error, refetch: fetchProductData } = useFetch<ProduceItem>(() => produceItemService.getById(parseInt(id || '0')))
 
-  const product = products.find(p => p.id === parseInt(id))
+  useEffect(() => {
+    if (id) {
+      console.log('Fetching product with ID:', id)
+      fetchProductData(id)
+    }
+  }, [id, fetchProductData])
+
+  const produceCategory = {
+    vegetable: 'Vegetable',
+    fish_fingerlings: 'Fish Fingerlings',
+    chicken: 'Chicken',
+    eggs: 'Eggs',
+    goats: 'Goats'
+  }
+
+  if (loading) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="animate-pulse space-y-6">
+          <div className="h-8 bg-soil-200 rounded w-1/4" />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="h-80 bg-soil-200 rounded-xl" />
+            <div className="space-y-4">
+              <div className="h-8 bg-soil-200 rounded w-3/4" />
+              <div className="h-6 bg-soil-200 rounded w-1/2" />
+              <div className="h-32 bg-soil-200 rounded" />
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   if (!product) {
     return (
@@ -308,7 +235,11 @@ const ProductDetail = () => {
         {/* Product Image */}
         <div className="bg-white rounded-xl shadow-md border border-soil-200 overflow-hidden">
           <div className="h-80 bg-soil-100 flex items-center justify-center">
-            <span className="text-soil-400 text-lg">Product Image</span>
+            {product.image_url ? (
+              <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+            ) : (
+              <span className="text-soil-400 text-lg">Product Image</span>
+            )}
           </div>
         </div>
 
@@ -316,9 +247,9 @@ const ProductDetail = () => {
         <div className="space-y-6">
           <div>
             <span className="inline-block px-3 py-1 bg-leaf-100 text-leaf-700 rounded-full text-sm font-medium mb-3">
-              {product.category}
+              {produceCategory[product.category] || product.category}
             </span>
-            <h1 className="text-3xl md:text-4xl font-bold text-soil-900 mb-2">{product.name}</h1>
+            <p className="py-4 text-3xl md:text-4xl font-bold text-soil-900 mb-2">{product.name}</p>
             <p className="text-leaf-600 font-bold text-2xl">
               KES {product.price.toLocaleString()} <span className="text-lg font-normal text-soil-600">/ {product.unit}</span>
             </p>
@@ -327,37 +258,39 @@ const ProductDetail = () => {
           <div className="flex items-center gap-4">
             <span
               className={`inline-block px-4 py-2 rounded-full text-sm font-medium ${
-                product.inStock
+                product.stock_status === 'in_stock'
                   ? 'bg-green-100 text-green-800'
+                  : product.stock_status === 'harvest_soon'
+                  ? 'bg-yellow-100 text-yellow-800'
                   : 'bg-red-100 text-red-800'
               }`}
             >
-              {product.stock}
+              {product.stock_status === 'in_stock' ? 'In Stock' : product.stock_status === 'harvest_soon' ? 'Harvest Soon' : 'Out of Stock'}
             </span>
             <span className="text-soil-500 text-sm">
-              Last updated: {product.lastUpdated}
+              Last updated: {new Date(product.updated_at).toLocaleDateString()}
             </span>
           </div>
 
-          <div className="bg-soil-50 rounded-xl p-6 border border-soil-200">
-            <h2 className="text-xl font-bold text-soil-900 mb-3">Description</h2>
-            <p className="text-soil-700 leading-relaxed">{product.description}</p>
+          <div className="bg-soil-50 flex flex-col gap-3 rounded-xl p-6 border border-soil-200">
+            <p className="text-xl font-bold text-soil-900">Description</p>
+            <p className="text-soil-700 mb-2 leading-relaxed">{product.description}</p>
           </div>
 
           <button
             onClick={() => setIsOrderModalOpen(true)}
-            disabled={!product.inStock}
+            disabled={product.stock_status !== 'in_stock'}
             className={`w-full py-4 rounded-xl font-semibold text-lg transition-colors ${
-              product.inStock
+              product.stock_status === 'in_stock'
                 ? 'bg-leaf-600 text-white hover:bg-leaf-700 shadow-md hover:shadow-lg'
                 : 'bg-soil-300 text-soil-500 cursor-not-allowed'
             }`}
           >
-            {product.inStock ? 'Place Order' : 'Out of Stock'}
+            {product.stock_status === 'in_stock' ? 'Place Order' : 'Out of Stock'}
           </button>
 
           <div className="bg-aqua-50 rounded-xl p-6 border border-aqua-200">
-            <h3 className="font-bold text-aqua-700 mb-2">Pickup Information</h3>
+            <p className="font-bold text-aqua-700 mb-2">Pickup Information</p>
             <p className="text-soil-700 text-sm">
               Orders can be picked up at HFADO Center in Kakuma. Delivery options available for select areas.
               Contact us via WhatsApp for delivery arrangements.

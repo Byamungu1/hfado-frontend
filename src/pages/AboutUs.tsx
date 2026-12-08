@@ -1,4 +1,8 @@
 import Header from "../components/common/Header"
+import { aboutUsService, departmentService } from '../services'
+import { useFetch } from '../components/hooks/useApi'
+import { useEffect } from 'react'
+import type { AboutUs, Department } from '../services/types'
 
 const DepartmentCard = ({ icon, customeStyles, title, text, keyActivities }) => {
   return (
@@ -59,67 +63,18 @@ const Card = ({ text, title, listItems = [], isList = false }: { text?: string, 
 
 
 const AboutUs = () => {
-  const LISTS = [{
-    coreValues: [
-      'Sustainability & Environmental Stewardship',
-      'Community Empowerment',
-      'Innovation & Continuous Learning',
-      'Transparency & Accountability',
-      'Collaboration & Partnership'
-    ]
-  }, {
-    revenueSources: [
-      'Fresh produce sales',
-      'Fish farming operations',
-      'Livestock products',
-      'Training program fees'
-    ]
-  }, {
-    reinvestmentArea: [
-      'Equipment & infrastructure',
-      'Farmer training programs',
-      'New project development',
-      'Community outreach'
-    ]
-  }
-  ]
+  const { data: aboutUsData, loading: aboutUsLoading, error, refetch: fetchAboutUsData } = useFetch<AboutUs[]>(aboutUsService.getAll)
+  const { data: departments, loading: departmentsLoading, refetch: fetchDepartmentsData } = useFetch<Department[]>(departmentService.getAll)
 
-  const departments = {
-    fisheriesKeyActivities: [
-      'Fish breeding',
-      'feed management',
-      'water quality monitoring'
-    ],
+  useEffect(() => {
+    fetchAboutUsData(null)
+    fetchDepartmentsData(null)
+  }, [fetchAboutUsData, fetchDepartmentsData])
 
-    agricultureActivities: [
-      'Crop rotation',
-      'composting',
-      'irrigation systems'
-    ],
-    liveStockKeyActivities: [
-      ' Cattle management',
-      'poultry farming',
-      'animal health'
-    ],
-    youthTrianingActivities: [
-      'Workshops',
-      'apprenticeships',
-      'skill development'
-    ],
-    EnvironmentWater: [
-      'Water conservation',
-      'waste management',
-      'reforestation'
-    ],
+  const aboutUs: AboutUs | undefined = aboutUsData?.[0]
 
-    GenderEmpowerment: [
-      'Leadership programs',
-      'mentorship',
-      'economic inclusion'
-    ]
-
-
-  }
+  console.log('About Us Data:', aboutUs)
+  console.log('Departments Data:', departments)
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -130,15 +85,7 @@ const AboutUs = () => {
       <div className="bg-soil-100 flex flex-col gap-3 rounded-xl p-6 md:p-8 shadow-md border border-soil-200 mb-8">
         <p className="text-2xl font-serif font-bold border-b-1 border-soil-200 text-leaf-700 mb-4">Our History in Kakuma</p>
         <div className="space-y-4 text-soil-700">
-          <p>
-            HFADO was established in Kakuma, Kenya, as a response to the pressing need for sustainable food security and economic empowerment in the region. Born from the vision of local community leaders, our organization has grown from a small initiative into a comprehensive Community-Based Organization (CBO) that serves hundreds of families.
-          </p>
-          <p>
-            Starting with humble beginnings, we began by focusing on small-scale farming projects that provided fresh produce to local markets. Over the years, we expanded our operations to include aquaculture, livestock management, and comprehensive training programs that equip community members with valuable skills.
-          </p>
-          <p>
-            Today, HFADO stands as a beacon of hope and self-sufficiency in Kakuma, demonstrating how sustainable agriculture can transform lives and build resilient communities. Our journey has been marked by challenges, but our commitment to empowering local communities has never wavered.
-          </p>
+          <p>{aboutUs?.history || 'Loading history...'}</p>
         </div>
       </div>
 
@@ -147,26 +94,17 @@ const AboutUs = () => {
 
         <Card
           title='Our Vision'
-
-          text='A self-sustaining agricultural ecosystem 
-        where communities thrive through accessible, 
-        healthy food and economic opportunities, 
-        creating a model of resilience 
-        that can be replicated across regions.'/>
+          text={aboutUs?.vision || 'Loading vision...'}
+        />
 
         <Card
           title='Our Mission'
-
-          text='To provide fresh, locally-grown produce 
-        while supporting sustainable farming practices 
-        that benefit both farmers and consumers, through 
-        integrated 
-        agriculture, aquaculture, and training programs.'/>
-
+          text={aboutUs?.mission || 'Loading mission...'}
+        />
 
         <Card
           title="Core Values"
-          listItems={LISTS?.[0]?.coreValues}
+          listItems={aboutUs?.coreValues || []}
           isList={true}
         />
       </div>
@@ -183,13 +121,13 @@ const AboutUs = () => {
 
 
             <Card title="Revenue Sources"
-              listItems={LISTS?.[1]?.revenueSources}
+              listItems={aboutUs?.revenueSources || []}
               isList={true}
             />
 
 
             <Card title="Reinvestment Area"
-              listItems={LISTS?.[2]?.reinvestmentArea}
+              listItems={aboutUs?.reinvestmentAreas || []}
               isList={true}
             />
           </div>
@@ -197,72 +135,24 @@ const AboutUs = () => {
       </div>
 
       {/* Core Departments */}
-      <div className="mb-8">
-        <p className="text-3xl font-bold text-soil-900 mb-6">Our Core Departments</p>
+      <div className="bg-soil-100 flex flex-col gap-3 rounded-xl p-6 md:p-8 shadow-md border border-soil-200 mb-8">
+        <p className="text-2xl font-serif font-bold border-b-1 border-soil-200 text-leaf-700 mb-4">Our Core Departments</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Fisheries */}
-
-          <DepartmentCard
-            title="Fisheries"
-
-            icon={<div>ICON</div>}
-
-            text="Manages fish farming operations, 
-          pond maintenance, and sustainable aquaculture 
-          practices to provide protein-rich food sources."
-
-            keyActivities={departments.fisheriesKeyActivities}
-          />
-
-          {/* Agriculture */}
-
-          <DepartmentCard
-            title={'Agriculture'}
-            icon={<div>Icon</div>}
-            text={'Oversees crop cultivation, organic farming practices, and sustainable land management to ensure food security.'}
-            keyActivities={departments.agricultureActivities}
-          />
-
-
-          {/* Livestock */}
-
-          <DepartmentCard
-            title="Livestock"
-            text="Manages animal husbandry, dairy production, and sustainable livestock practices to diversify food sources."
-            icon={<div></div>}
-            keyActivities={departments.liveStockKeyActivities}
-          />
-
-          {/* Training & Education */}
-
-          <DepartmentCard
-            title="Training & Education"
-            icon={<div></div>}
-            text="Provides comprehensive training programs and educational resources to equip community members with agricultural skills."
-            keyActivities={departments.youthTrianingActivities}
-          />
-
-
-          {/* Environment & Water */}
-          <DepartmentCard
-            title="Environment & Water"
-            text="Ensures sustainable water management and environmental conservation practices across all operations."
-            icon={<div></div>}
-            keyActivities={departments.EnvironmentWater}
-            customeStyles='text-aqua-800'
-          />
-
-          {/* Gender & Youth Empowerment */}
-
-          <DepartmentCard
-            title="Gender & Youth Empowerment"
-            text="Promotes inclusive participation and provides opportunities for women and youth in agricultural activities."
-            icon={<div></div>}
-            keyActivities={departments.GenderEmpowerment}
-            customeStyles="text-leaf-800"          
-            
-            />
-          
+          {departmentsLoading ? (
+            Array.from({ length: 6 }).map((_, index) => (
+              <div key={index} className="bg-soil-200 animate-pulse rounded-xl h-40" />
+            ))
+          ) : (
+            departments?.map((dept) => (
+              <DepartmentCard
+                key={dept.id}
+                title={dept.name}
+                text={dept.description}
+                keyActivities={dept.keyActivities}
+                customeStyles="text-aqua-700"
+              />
+            ))
+          )}
         </div>
       </div>
     </div>

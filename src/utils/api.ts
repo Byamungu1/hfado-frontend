@@ -2,7 +2,8 @@ import axios from  'axios';
 import type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import * as SecureStore from './storage';
 
-const RAW_BASE_URL: string = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/'; //'http://10.246.155.42:8000/api/'  //
+// Use relative path for dev mode (will be proxied by Vite) or full URL for production
+const RAW_BASE_URL: string = import.meta.env.VITE_API_URL || '/api/';
 
 const BASE_URL: string = RAW_BASE_URL.replace(/\/?$/, '/');
 

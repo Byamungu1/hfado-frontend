@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Header from '../components/common/Header'
 import SocialMedia from '../components/common/SocialMedia'
 import socialMedia from '../components/common/SocialMedia'
+import { contactInquiryService } from '../services'
+import type { ContactInquiry } from '../services/types'
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -12,19 +14,40 @@ const Contact = () => {
     inquiryType: 'general',
     message: ''
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Contact form submitted:', formData)
-    alert('Thank you for your inquiry! We will get back to you shortly.')
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      inquiryType: 'general',
-      message: ''
-    })
+    setIsSubmitting(true)
+
+    try {
+      const inquiryData: Partial<ContactInquiry> = {
+        sender_name: formData.name,
+        sender_contact: formData.phone,
+        organization: formData.company || null,
+        inquiry_type: formData.inquiryType === 'bulk-order' ? 'bulk_order' :
+                      formData.inquiryType === 'partnership' ? 'Partnership' :
+                      formData.inquiryType === 'training' ? 'training_request' : 'general_inquiry',
+        message: formData.message,
+        project_id: null
+      }
+
+      await contactInquiryService.create(inquiryData)
+      alert('Thank you for your inquiry! We will get back to you shortly.')
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        inquiryType: 'general',
+        message: ''
+      })
+    } catch (error) {
+      console.error('Error submitting inquiry:', error)
+      alert('There was an error submitting your inquiry. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -272,9 +295,10 @@ const Contact = () => {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-lg font-semibold bg-leaf-600 text-white hover:bg-leaf-700 transition-colors shadow-md"
+              disabled={isSubmitting}
+              className="w-full py-3 rounded-lg font-semibold bg-leaf-600 text-white hover:bg-leaf-700 transition-colors shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Send Message
+              {isSubmitting ? 'Sending...' : 'Send Message'}
             </button>
           </form>
         </div>

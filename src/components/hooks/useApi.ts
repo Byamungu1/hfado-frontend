@@ -16,8 +16,6 @@ export const useFetch = <T>(fetchFunc: (arg: string | null) => any): FetchResult
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<any>(null);
 
-    const fetchFuncRef = useRef(fetchFunc);
-    fetchFuncRef.current = fetchFunc;
 
     // The actual fetch logic — no setArg here at all
     const runFetch = useCallback(async (arg: string | null): Promise<boolean> => {
@@ -28,9 +26,9 @@ export const useFetch = <T>(fetchFunc: (arg: string | null) => any): FetchResult
         console.log('🔄 [useFetch] Current data before fetch:', data)
 
         try {
-            const response = await fetchFuncRef.current(arg);
-            console.log('🔄 [useFetch] API response received:', response.data)
-            setData(response.data as T);
+            const data = await fetchFunc(arg);
+            console.log('🔄 [useFetch] API response received:', data)
+            setData(data as T);
             console.log('🔄 [useFetch] Data set successfully')
             return true;
         } catch (err: any) {
