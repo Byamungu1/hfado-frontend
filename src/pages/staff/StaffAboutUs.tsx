@@ -1,17 +1,15 @@
 import { Link } from 'react-router-dom'
+import StaffTitle from '../../components/staff/staffTitle'
 
 const StaffAboutUs = () => {
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-soil-900">About Us Management</h1>
-        <Link
-          to="/staff/about-us/edit"
-          className="px-6 py-3 bg-leaf-600 text-white rounded-lg font-semibold hover:bg-leaf-700 transition-colors"
-        >
-          Edit About Us
-        </Link>
-      </div>
+    <div className="space-y-6 mt-13">
+      
+      <StaffTitle 
+      title="About Us Management"
+      linkUrl="/staff/about-us/edit"
+      linkName="Edit About Us"
+      />
 
       <div className="bg-white rounded-xl shadow-md border border-soil-200 p-8">
         <p className="text-soil-600 mb-4">Manage the About Us content including history, mission, vision, and organizational values.</p>

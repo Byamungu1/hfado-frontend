@@ -44,7 +44,7 @@ const AddProduce = () => {
       </div>
 
       <div className="bg-white rounded-xl shadow-md border border-soil-200 p-8">
-        <h1 className="text-3xl font-bold text-soil-900 mb-6">Add New Produce Item</h1>
+        <h1 className="text-3xl font-bold text-soil-900! mb-6">Add New Produce Item</h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>

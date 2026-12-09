@@ -7,7 +7,7 @@ import type { AboutUs } from '../../services/types'
 const EditAboutUs = () => {
   const navigate = useNavigate()
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const { data: aboutUsData, loading } = useFetch<AboutUs[]>(aboutUsService.getAll)
+  const { data: aboutUsData, loading, refetch: fetchAboutUsData } = useFetch<AboutUs[]>(aboutUsService.getAll)
   const aboutUs = aboutUsData?.[0]
 
   const [formData, setFormData] = useState({
@@ -18,6 +18,10 @@ const EditAboutUs = () => {
     revenueSources: [] as string[],
     reinvestmentAreas: [] as string[]
   })
+
+  useEffect(() => {
+    fetchAboutUsData(null)
+  }, [fetchAboutUsData])
 
   useEffect(() => {
     if (aboutUs) {
@@ -57,7 +61,7 @@ const EditAboutUs = () => {
 
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto mt-13">
         <div className="animate-pulse space-y-6">
           <div className="h-8 bg-soil-200 rounded w-1/4" />
           <div className="h-64 bg-soil-200 rounded-xl" />
@@ -68,14 +72,14 @@ const EditAboutUs = () => {
 
   if (!aboutUs) {
     return (
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto mt-13">
         <p className="text-soil-600">No About Us data found. Please create one first.</p>
       </div>
     )
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto mt-13">
       <div className="mb-6">
         <Link
           to="/staff/about-us"
@@ -86,7 +90,7 @@ const EditAboutUs = () => {
       </div>
 
       <div className="bg-white rounded-xl shadow-md border border-soil-200 p-8">
-        <h1 className="text-3xl font-bold text-soil-900 mb-6">Edit About Us</h1>
+        <h1 className="text-3xl font-bold text-soil-900! mb-6">Edit About Us</h1>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>

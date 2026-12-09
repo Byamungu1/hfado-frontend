@@ -3,6 +3,9 @@ import { projectService } from '../../services'
 import { useFetch } from '../../components/hooks/useApi'
 import { useEffect } from 'react'
 import type { Project } from '../../services/types'
+import StaffTitle from '../../components/staff/staffTitle'
+
+import { useNavigate } from 'react-router-dom'
 
 const StaffProjects = () => {
   const { data: projects, loading, refetch: fetchProjectData } = useFetch<Project[]>(projectService.getAll)
@@ -11,17 +14,16 @@ const StaffProjects = () => {
     fetchProjectData(null)
   }, [fetchProjectData])
 
+  const navigate = useNavigate()
+
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-soil-900">Project Management</h1>
-        <Link
-          to="/staff/projects/add"
-          className="px-6 py-3 bg-leaf-600 text-white rounded-lg font-semibold hover:bg-leaf-700 transition-colors"
-        >
-          Add New Project
-        </Link>
-      </div>
+    <div className="space-y-6 mt-13">
+      
+      <StaffTitle 
+      title="Project Management"
+      linkUrl="/staff/projects/add"
+      linkName="Add New Project"
+      />
 
       {loading ? (
         <div className="animate-pulse space-y-4">
@@ -43,7 +45,11 @@ const StaffProjects = () => {
             </thead>
             <tbody className="divide-y divide-soil-200">
               {projects?.map((project) => (
-                <tr key={project.id} className="hover:bg-soil-50">
+                <tr key={project.id} className="hover:bg-soil-50"
+                onClick={() => {
+                  navigate(`staff/projects/${project.id}`);
+                }}
+                >
                   <td className="px-6 py-4 text-sm text-soil-900">{project.title}</td>
                   <td className="px-6 py-4 text-sm text-soil-600">{project.department}</td>
                   <td className="px-6 py-4 text-sm">
@@ -58,7 +64,12 @@ const StaffProjects = () => {
                   <td className="px-6 py-4 text-sm text-soil-900">
                     {project.funding_needed_kes ? `KES ${project.funding_needed_kes.toLocaleString()}` : 'N/A'}
                   </td>
-                  <td className="px-6 py-4 text-sm">
+                  <td className="px-6 py-4 text-sm"
+                  
+                  onClick={() => {
+                    navigate(`staff/projects/${project.id}/edit`);
+                  }}
+                  >
                     <button className="text-leaf-600 hover:text-leaf-700 font-medium">Edit</button>
                   </td>
                 </tr>

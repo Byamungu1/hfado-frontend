@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { produceItemService } from '../../services'
 import { useFetch } from '../../components/hooks/useApi'
 import { useEffect } from 'react'
 import type { ProduceItem } from '../../services/types'
+import StaffTitle from '../../components/staff/staffTitle'
 
 const StaffProduce = () => {
   const { data: products, loading, refetch: fetchProduceData } = useFetch<ProduceItem[]>(produceItemService.getAll)
@@ -11,17 +12,16 @@ const StaffProduce = () => {
     fetchProduceData(null)
   }, [fetchProduceData])
 
+  const navigate = useNavigate()
+
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-soil-900">Produce Management</h1>
-        <Link
-          to="/staff/produce/add"
-          className="px-6 py-3 bg-leaf-600 text-white rounded-lg font-semibold hover:bg-leaf-700 transition-colors"
-        >
-          Add New Produce
-        </Link>
-      </div>
+    <div className="space-y-6 mt-13">
+    
+      <StaffTitle 
+      title="Produce Management"
+      linkUrl="/staff/produce/add"
+      linkName="Add New Produce"
+      />
 
       {loading ? (
         <div className="animate-pulse space-y-4">
@@ -43,7 +43,11 @@ const StaffProduce = () => {
             </thead>
             <tbody className="divide-y divide-soil-200">
               {products?.map((product) => (
-                <tr key={product.id} className="hover:bg-soil-50">
+                <tr key={product.id} className="hover:bg-soil-50"
+                onClick={() => {
+                  navigate(`staff/produce/${product.id}/edit`);
+                }}
+                >
                   <td className="px-6 py-4 text-sm text-soil-900">{product.name}</td>
                   <td className="px-6 py-4 text-sm text-soil-600">{product.category}</td>
                   <td className="px-6 py-4 text-sm text-soil-900">KES {product.price.toLocaleString()}</td>

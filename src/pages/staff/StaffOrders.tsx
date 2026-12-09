@@ -1,10 +1,12 @@
+import StaffTitle from "../../components/staff/staffTitle"
+
 const StaffOrders = () => {
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-soil-900">Order Management</h1>
-      <div className="bg-white rounded-xl shadow-md border border-soil-200 p-8">
-        <p className="text-soil-600">Order management coming soon...</p>
-      </div>
+    <div className="space-y-6 mt-13">
+      <StaffTitle
+        title="Order Management"
+        description="Manage customer orders"
+      />
     </div>
   )
 }

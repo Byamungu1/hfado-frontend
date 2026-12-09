@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import StaffTitle from '../../components/staff/staffTitle'
 
 const StaffDashboard = () => {
   const stats = [
@@ -16,11 +17,12 @@ const StaffDashboard = () => {
   ]
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-soil-900 mb-2">Staff Dashboard</h1>
-        <p className="text-soil-600">Welcome to the HFADO staff management dashboard</p>
-      </div>
+    <div className="space-y-8 mt-13">
+     
+      <StaffTitle 
+      title="Staff Dashboard"
+      description="Manage produce, projects, orders, and inquiries from this dashboard."
+      />
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -38,7 +40,7 @@ const StaffDashboard = () => {
 
       {/* Quick Actions */}
       <div>
-        <h2 className="text-2xl font-bold text-soil-900 mb-4">Quick Actions</h2>
+        <p className="text-2xl font-bold text-soil-900 mb-4">Quick Actions</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {quickActions.map((action) => (
             <Link
