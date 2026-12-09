@@ -4,6 +4,7 @@ import { projectService, contactInquiryService } from '../services'
 import { useFetch } from '../components/hooks/useApi'
 import { useEffect } from 'react'
 import type { Project } from '../services/types'
+import FundingProgress from '../components/common/FundingProgress'
 
 const FundModal = ({ isOpen, onClose, project }: { isOpen: boolean; onClose: () => void; project: Project }) => {
   const [formData, setFormData] = useState({
@@ -184,11 +185,11 @@ const PartnerModal = ({ isOpen, onClose, project }: { isOpen: boolean; onClose: 
         project_id: project.id,
         message: `Partnership type: ${formData.partnershipType}. ${formData.message}`
       })
-      alert('Thank you for your interest in partnering with us! We will contact you shortly.')
+
       onClose()
     } catch (error) {
       console.error('Error submitting partnership:', error)
-      alert('There was an error. Please try again.')
+    
     } finally {
       setIsSubmitting(false)
     }
@@ -442,33 +443,15 @@ const ProjectDetail = () => {
             </div>
             <p className="text-soil-700 mt-3">{project.funding_progress_notes}</p>
           </div>
+          <FundingProgress 
+            projectStatus={project.status}
+            raised={100} 
+            goal={600} />
         </div>
 
         {/* Sidebar */}
-        <nav className="lg:fixed mt-6 lg:mt-0 top-3 right-2 lg:w-[26.5%] space-y-6">
-          {/* Funding Card */}
-          <div className="bg-soil-100 rounded-xl shadow-md border border-soil-200 p-6 sticky top-4">
-            <p className="text-xl font-bold font-serif text-soil-900 mb-4">Actions</p>
-
-            <div className="space-y-3">
-              {project.status === 'running' ? (
-                <button
-                  onClick={() => setIsPartnerModalOpen(true)}
-                  className="w-full py-3 rounded-lg font-semibold bg-aqua-600 text-white hover:bg-aqua-700 transition-colors shadow-md"
-                >
-                  Partner With Us
-                </button>
-              ) : (
-                <button
-                  onClick={() => setIsFundModalOpen(true)}
-                  className="w-full py-3 rounded-lg font-semibold bg-leaf-600 text-white hover:bg-leaf-700 transition-colors shadow-md"
-                >
-                  Fund This Project
-                </button>
-              )}
-            </div>
-          </div>
-        </nav>
+          
+      
       </div>
 
       {/* Fund Modal */}

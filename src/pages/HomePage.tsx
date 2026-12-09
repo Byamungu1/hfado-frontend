@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate} from 'react-router-dom'
 import { aboutUsService, produceItemService, projectService } from '../services'
 import { useFetch} from '../components/hooks/useApi';
 import { useEffect } from 'react';
@@ -22,6 +22,8 @@ const HomePage = () => {
    }, [fetchAboutUsData, fetchProduceData, fetchProjectData]);
 
    const aboutUsData = {...rawAboutUsData?.[0]}
+
+   const navigate = useNavigate()
 
    console.log('loading', loading)
    console.log('error', error)
@@ -71,7 +73,9 @@ const HomePage = () => {
         <p className="text-3xl font-bold text-soil-900 mb-6">Featured Produce</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {produces?.map((item, index) => (
-            <div key={index} className="bg-white rounded-xl p-4 shadow-md border border-soil-200 hover:shadow-lg transition-shadow">
+            <Link key={index} 
+            to={`/produce/${item.id}`}
+            className="bg-white rounded-xl p-4 shadow-md border border-soil-200 hover:shadow-lg transition-shadow">
               <img src={item.image_url} alt={item.name} className="h-32 bg-soil-100 rounded-lg mb-3 flex items-center justify-center">
                 
               </img>
@@ -86,7 +90,7 @@ const HomePage = () => {
               >
                 {item.stock_status ? 'In Stock' : 'Out of Stock'}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
