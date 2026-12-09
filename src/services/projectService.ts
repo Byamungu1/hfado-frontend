@@ -13,21 +13,16 @@ export const projectService = {
   },
 
   create: async (projectData: Partial<Project>): Promise<Project> => {
-    const response = await api.post<Project>('/projects/', projectData);
+    const response = await api.post<Project>('/projects/create/', projectData);
     return response.data;
   },
 
   update: async (id: number, projectData: Partial<Project>): Promise<Project> => {
-    const response = await api.put<Project>(`/projects/${id}/`, projectData);
-    return response.data;
-  },
-
-  partialUpdate: async (id: number, projectData: Partial<Project>): Promise<Project> => {
-    const response = await api.patch<Project>(`/projects/${id}/`, projectData);
+    const response = await api.put<Project>(`/projects/${id}/update/`, projectData);
     return response.data;
   },
 
   delete: async (id: number): Promise<void> => {
-    await api.delete(`/projects/${id}/`);
+    await api.delete(`/projects/${id}/delete/`);
   },
 };

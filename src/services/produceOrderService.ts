@@ -13,21 +13,16 @@ export const produceOrderService = {
   },
 
   create: async (orderData: Partial<ProduceOrder>): Promise<ProduceOrder> => {
-    const response = await api.post<ProduceOrder>('/produce-orders/', orderData);
+    const response = await api.post<ProduceOrder>('/produce-orders/create/', orderData);
     return response.data;
   },
 
   update: async (id: number, orderData: Partial<ProduceOrder>): Promise<ProduceOrder> => {
-    const response = await api.put<ProduceOrder>(`/produce-orders/${id}/`, orderData);
-    return response.data;
-  },
-
-  partialUpdate: async (id: number, orderData: Partial<ProduceOrder>): Promise<ProduceOrder> => {
-    const response = await api.patch<ProduceOrder>(`/produce-orders/${id}/`, orderData);
+    const response = await api.put<ProduceOrder>(`/produce-orders/${id}/update/`, orderData);
     return response.data;
   },
 
   delete: async (id: number): Promise<void> => {
-    await api.delete(`/produce-orders/${id}/`);
+    await api.delete(`/produce-orders/${id}/delete/`);
   },
 };
