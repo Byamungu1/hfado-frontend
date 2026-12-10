@@ -446,11 +446,13 @@ const ProjectDetail = () => {
           <FundingProgress 
             projectStatus={project.status}
             raised={100} 
+            setIsFundModalOpen={setIsFundModalOpen}
+            setIsPartnerModalOpen={setIsPartnerModalOpen}
             goal={600} />
         </div>
 
         {/* Sidebar */}
-          
+        
       
       </div>
 

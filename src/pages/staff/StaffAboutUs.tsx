@@ -4,7 +4,7 @@ import { useFetch } from '../../components/hooks/useApi'
 import { aboutUsService, departmentService } from '../../services'
 
 import { useEffect } from 'react'
-import type AboutUs from '../AboutUs'
+import type { AboutUs } from '../../services/types'
 import DepartmentCard from '../../components/common/DepartmentCard'
 import type { Department } from '../../services/types'
 
@@ -47,6 +47,17 @@ const StaffAboutUs = () => {
             <h3 className="font-semibold text-soil-900! mb-2">Vision</h3>
             <p className="text-sm text-soil-600">{aboutUs?.vision}</p>
           </div>
+          {(aboutUs?.coreValues?.length > 0) && (
+            <div className="bg-soil-50 rounded-lg p-4 border border-soil-200">
+            {aboutUs.coreValues.map((value, index)=>{
+              return(
+                <p className='text-base text-soil-800'>
+                  <span className='text-lg text-bold font-serif'>{index + 1}</span>{value}</p>
+              )
+            })}
+          </div>
+          )}
+          
         </div>
 
         {departments && departments?.length > 0 && (

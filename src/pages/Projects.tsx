@@ -31,8 +31,8 @@ const Projects = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
-      <Header title="Our Projects" 
-      desc="Support our initiatives to empower communities through sustainable agriculture"/>
+      <Header title="Our Projects"
+        desc="Support our initiatives to empower communities through sustainable agriculture" />
 
       {/* Status Tabs */}
       <div className="flex gap-2 items-center overflow-hidden mb-8">
@@ -54,7 +54,7 @@ const Projects = () => {
       </div>
 
       {/* Project Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {loading ? (
           Array.from({ length: 6 }).map((_, index) => (
             <ProjectSkeleton key={index} />
@@ -75,11 +75,10 @@ const Projects = () => {
                 )}
                 <div className="absolute inset-0 bg-leaf-600/0 group-hover:bg-leaf-600/10 transition-colors duration-200" />
                 {/* Status Badge */}
-                <div className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${
-                  project.status === 'running'
+                <div className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium ${project.status === 'running'
                     ? 'bg-green-100 text-green-800'
                     : 'bg-orange-100 text-orange-800'
-                }`}>
+                  }`}>
                   {project.status === 'running' ? 'Running' : 'Awaiting Funding'}
                 </div>
               </div>
@@ -115,15 +114,12 @@ const Projects = () => {
 
                 {/* CTA */}
                 <div className="flex gap-2">
-                  {project.status === 'running' ? (
-                    <button className="flex-1 bg-aqua-600 text-white py-2 rounded-lg font-medium hover:bg-aqua-700 transition-colors text-sm">
-                      Partner
-                    </button>
-                  ) : (
-                    <button className="flex-1 bg-leaf-600 text-white py-2 rounded-lg font-medium hover:bg-leaf-700 transition-colors text-sm">
-                      Fund This Project
-                    </button>
-                  )}
+
+                  <Link to={`/projects/${project.id}`}
+                  className="flex-1 text-leaf-600 py-2 rounded-lg font-medium hover:text-leaf-700 transition-colors text-sm">
+                    More information
+                  </Link>
+
                 </div>
               </div>
             </Link>

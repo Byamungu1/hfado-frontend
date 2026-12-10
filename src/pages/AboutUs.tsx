@@ -86,7 +86,7 @@ const AboutUs = () => {
 
       {/* Self-sustaining CBO Revenue Reinvestment Model */}
       <div className="bg-gradient-to-r from-leaf-600 to-leaf-500 rounded-xl p-6 md:p-8 shadow-lg mb-8 text-white">
-        <h2 className="text-2xl font-bold font-serif mb-4">Self-Sustaining CBO Revenue Reinvestment Model</h2>
+        <h2 className="text-2xl font-bold font-serif! mb-4">Self-Sustaining CBO Revenue Reinvestment Model</h2>
         <div className="space-y-4">
           <p className="opacity-95">
             HFADO operates on a unique self-sustaining model where all revenue generated from our agricultural and aquaculture projects is reinvested back into the community. This approach ensures our long-term viability and maximizes our impact.
