@@ -1,39 +1,53 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { projectService } from '../../services'
 import type { Project, ProjectStatus } from '../../services/types'
+import useHandleSubmit from '../../components/hooks/useHandleSubmit'
+import changeImage from '../../utils/handleImageChange'
+import { usePost } from '../../components/hooks/useApi'
 
 const AddProject = () => {
-  const navigate = useNavigate()
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
+
   const [formData, setFormData] = useState({
     title: '',
     slug: '',
     status: 'awaiting_funding' as ProjectStatus,
     department: '',
     summary: '',
+    cover_image: null as File | null,
     objective: '',
     funding_needed_kes: 0,
     funding_progress_notes: '',
-    cover_image_url: '',
     percentage_funded: 0
   })
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    try {
-      await projectService.create(formData)
-      alert('Project added successfully!')
-      navigate('/staff/projects')
-    } catch (error) {
-      console.error('Error adding project:', error)
-      alert('There was an error adding the project. Please try again.')
-    } finally {
-      setIsSubmitting(false)
+  const prepareFormData = () => {
+    const dataToSend = new FormData()
+    dataToSend.append('title', formData.title)
+    dataToSend.append('slug', formData.slug)
+    dataToSend.append('status', formData.status)
+    dataToSend.append('department', formData.department)
+    dataToSend.append('summary', formData.summary)
+    dataToSend.append('objective', formData.objective)
+    dataToSend.append('funding_needed_kes', formData.funding_needed_kes.toString())
+    dataToSend.append('funding_progress_notes', formData.funding_progress_notes)
+    dataToSend.append('percentage_funded', formData.percentage_funded.toString())
+    if (formData.cover_image) {
+      dataToSend.append('cover_image', formData.cover_image)
     }
+    return dataToSend
   }
+
+  const {execute: postProjectData} = usePost(projectService.create)
+
+  const { isSubmitting, handleSubmit } = useHandleSubmit(
+    postProjectData,
+    '/staff/projects',
+    prepareFormData
+  )
+
+  const handleImageChange = changeImage(setFormData, setImagePreview)
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -186,15 +200,23 @@ const AddProject = () => {
 
           <div>
             <label className="block text-sm font-medium text-soil-700 mb-2">
-              Cover Image URL
+              Cover Image
             </label>
             <input
-              type="url"
-              value={formData.cover_image_url}
-              onChange={(e) => setFormData({ ...formData, cover_image_url: e.target.value })}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
               className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none"
-              placeholder="Enter image URL"
             />
+            {imagePreview && (
+              <div className="mt-3">
+                <img
+                  src={imagePreview}
+                  alt="Preview"
+                  className="w-48 h-48 object-cover rounded-lg border border-soil-300"
+                />
+              </div>
+            )}
           </div>
 
           <div className="flex gap-4">

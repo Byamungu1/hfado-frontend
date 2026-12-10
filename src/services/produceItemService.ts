@@ -12,8 +12,11 @@ export const produceItemService = {
     return response.data;
   },
 
-  create: async (itemData: Partial<ProduceItem>): Promise<ProduceItem> => {
-    const response = await api.post<ProduceItem>('/produce-items/create/', itemData);
+  create: async (itemData: Partial<ProduceItem> | FormData): Promise<ProduceItem> => {
+    const isFormData = itemData instanceof FormData;
+    const response = await api.post<ProduceItem>('/produce-items/create/', itemData, {
+      headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : undefined,
+    });
     return response.data;
   },
 

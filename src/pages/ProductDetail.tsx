@@ -58,7 +58,7 @@ const OrderModal = ({ isOpen, onClose, product }: {isOpen: boolean; onClose: () 
           </div>
 
           <div className="bg-leaf-50 flex gap-3 rounded-lg p-4 mb-6">
-            <img src={product.image_url} alt={product.name} className="w-30 h-20 object-cover rounded-lg mb-3" />
+            <img src={product.image || ''} alt={product.name} className="w-30 h-20 object-cover rounded-lg mb-3" />
             <div>
             <p className="font-semibold text-leaf-700 mb-1">{product.name}</p>
             <p className="text-leaf-600 font-bold">KES {product.price.toLocaleString()} / {product.unit}</p>
@@ -235,8 +235,8 @@ const ProductDetail = () => {
         {/* Product Image */}
         <div className="bg-white rounded-xl shadow-md border border-soil-200 overflow-hidden">
           <div className="h-80 bg-soil-100 flex items-center justify-center">
-            {product.image_url ? (
-              <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+            {product.image ? (
+              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
             ) : (
               <span className="text-soil-400 text-lg">Product Image</span>
             )}

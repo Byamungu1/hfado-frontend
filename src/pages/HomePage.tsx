@@ -73,11 +73,11 @@ const HomePage = () => {
         <p className="text-3xl font-bold text-soil-900 mb-6">Featured Produce</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {produces?.map((item, index) => (
-            <Link key={index} 
+            <Link key={index}
             to={`/produce/${item.id}`}
             className="bg-white rounded-xl p-4 shadow-md border border-soil-200 hover:shadow-lg transition-shadow">
-              <img src={item.image_url} alt={item.name} className="h-32 bg-soil-100 rounded-lg mb-3 flex items-center justify-center">
-                
+              <img src={item.image || ''} alt={item.name} className="h-32 bg-soil-100 rounded-lg mb-3 flex items-center justify-center">
+
               </img>
               <p className="font-semibold text-soil-900 mb-1">{item.name}</p>
               <p className="text-leaf-600 font-bold mb-2">{item.price}</p>
@@ -104,8 +104,8 @@ const HomePage = () => {
             <div className="space-y-4">
               {projects?.filter(project => project.status === 'running').map((project, index) => (
                 <div key={index} className=" relative bg-green-50 rounded-lg overflow-hidden">
-                  <img src={project.cover_image_url} alt={project.title} className="h-32 bg-soil-200 flex items-center justify-center">
-                  
+                  <img src={project.cover_image || ''} alt={project.title} className="h-32 bg-soil-200 flex items-center justify-center">
+
                   </img>
                   <div className="p-4 flex-col flex gap-2">
                     <p className="font-semibold text-soil-900 mb-2">{project.title}</p>
@@ -128,8 +128,8 @@ const HomePage = () => {
             <div className="space-y-4">
               {projects?.filter(project => project.status === 'awaiting_funding').map((project, index) => (
                 <div key={index} className="relative bg-orange-50 rounded-lg overflow-hidden">
-                  <img src={project.cover_image_url} alt={project.title} className="h-32 bg-soil-200 flex items-center justify-center">
-                    
+                  <img src={project.cover_image || ''} alt={project.title} className="h-32 bg-soil-200 flex items-center justify-center">
+
                   </img>
                   <div className="p-4 flex-col flex gap-2">
                     <p className="font-semibold text-soil-900 mb-2">{project.title}</p>

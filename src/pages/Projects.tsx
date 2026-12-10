@@ -68,8 +68,8 @@ const Projects = () => {
             >
               {/* Cover Image */}
               <div className="h-48 bg-soil-100 flex items-center justify-center relative overflow-hidden">
-                {project.cover_image_url ? (
-                  <img src={project.cover_image_url} alt={project.title} className="w-full h-full object-cover" />
+                {project.cover_image ? (
+                  <img src={project.cover_image} alt={project.title} className="w-full h-full object-cover" />
                 ) : (
                   <span className="text-soil-400 text-sm">Project Image</span>
                 )}

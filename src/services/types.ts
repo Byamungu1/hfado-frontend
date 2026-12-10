@@ -23,7 +23,7 @@ export interface ProduceItem {
   price: number;
   stock_status: StockStatus;
   description: string;
-  image_url: string;
+  image: string | null;
   updated_at: string;
 }
 
@@ -40,7 +40,7 @@ export interface Project {
   objective: string;
   funding_needed_kes: number | null;
   funding_progress_notes: string;
-  cover_image_url: string;
+  cover_image: string | null;
   percentage_funded: number;
   created_at: string;
   updated_at: string;

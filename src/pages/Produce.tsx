@@ -92,8 +92,8 @@ const Produce = () => {
               className="bg-white rounded-xl shadow-md border border-soil-200 hover:shadow-lg transition-all duration-200 overflow-hidden group"
             >
               <div className="h-48 bg-soil-100 flex items-center justify-center relative overflow-hidden">
-                {product.image_url ? (
-                  <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+                {product.image ? (
+                  <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                 ) : (
                   <span className="text-soil-400 text-sm">Product Image</span>
                 )}

@@ -12,8 +12,11 @@ export const projectService = {
     return response.data;
   },
 
-  create: async (projectData: Partial<Project>): Promise<Project> => {
-    const response = await api.post<Project>('/projects/create/', projectData);
+  create: async (projectData: Partial<Project> | FormData): Promise<Project> => {
+    const isFormData = projectData instanceof FormData;
+    const response = await api.post<Project>('/projects/create/', projectData, {
+      headers: isFormData ? { 'Content-Type': 'multipart/form-data' } : undefined,
+    });
     return response.data;
   },
 

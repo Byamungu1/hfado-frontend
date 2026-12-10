@@ -1,36 +1,49 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { produceItemService } from '../../services'
 import type { ProduceItem, ProduceCategory, ProduceUnit, StockStatus } from '../../services/types'
+import useHandleSubmit from '../../components/hooks/useHandleSubmit'
+import changeImage from '../../utils/handleImageChange'
+import { usePost } from '../../components/hooks/useApi'
 
 const AddProduce = () => {
-  const navigate = useNavigate()
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
+
   const [formData, setFormData] = useState({
     name: '',
     category: 'vegetable' as ProduceCategory,
     unit: 'kg' as ProduceUnit,
     price: 0,
+    image: null as File | null,
     stock_status: 'in_stock' as StockStatus,
     description: '',
-    image_url: ''
   })
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    try {
-      await produceItemService.create(formData)
-      alert('Produce item added successfully!')
-      navigate('/staff/produce')
-    } catch (error) {
-      console.error('Error adding produce:', error)
-      alert('There was an error adding the produce item. Please try again.')
-    } finally {
-      setIsSubmitting(false)
+  const prepareFormData = () => {
+    const dataToSend = new FormData()
+    dataToSend.append('name', formData.name)
+    dataToSend.append('category', formData.category)
+    dataToSend.append('unit', formData.unit)
+    dataToSend.append('price', formData.price.toString())
+    dataToSend.append('stock_status', formData.stock_status)
+    dataToSend.append('description', formData.description)
+    if (formData.image) {
+      dataToSend.append('image', formData.image)
     }
+    return dataToSend
   }
+
+  const {execute: postProduceData} = usePost(produceItemService.create)
+
+  const { isSubmitting, handleSubmit } = useHandleSubmit(
+    postProduceData,
+    '/staff/produce',
+    prepareFormData
+  )
+
+  const handleImageChange = changeImage(setFormData, setImagePreview, 'image')
+
+
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -133,15 +146,24 @@ const AddProduce = () => {
 
           <div>
             <label className="block text-sm font-medium text-soil-700 mb-2">
-              Image URL
+              Product Image
             </label>
             <input
-              type="url"
-              value={formData.image_url}
-              onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
               className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none"
-              placeholder="Enter image URL"
             />
+            {imagePreview && (
+              <div className="mt-3">
+                <p className="text-sm text-soil-600 mb-2">Image Preview:</p>
+                <img
+                  src={imagePreview}
+                  alt="Preview"
+                  className="w-48 h-48 object-cover rounded-lg border border-soil-300"
+                />
+              </div>
+            )}
           </div>
 
           <div>
