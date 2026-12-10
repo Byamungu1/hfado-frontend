@@ -6,7 +6,7 @@ import { useGlobalContext } from '../context/globalContext'
 
 
 const StaffLogin = () => {
-  const navigate = useNavigate()
+ 
   const [formData, setFormData] = useState({
     username: '',
     password: ''
@@ -18,6 +18,8 @@ const StaffLogin = () => {
 
   const { saveLoginRole,
     saveSession, refreshUserProfile } = useGlobalContext()
+
+    const navigate = useNavigate()
 
 
 

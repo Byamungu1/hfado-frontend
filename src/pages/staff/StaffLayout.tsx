@@ -1,7 +1,8 @@
 import { Outlet } from 'react-router-dom'
 import StaffNavbar from '../../components/staff/StaffNavbar'
-import { AuthProvider, useGlobalContext } from '../../context/globalContext'
+import { useGlobalContext } from '../../context/globalContext'
 import { useRouter } from '../../router';
+import { useEffect } from 'react';
 
 
 const StaffLayout = () => {
@@ -9,10 +10,17 @@ const StaffLayout = () => {
 
   const router = useRouter()
 
-  if (!user || loginRole !== 'admin') {
+  console.log('the user', user)
+  console.log('the login role', loginRole)
+
+
+  useEffect(()=>{
+      if (!user || loginRole !== 'staff') {
     router.push('staff/login')
     return
   }
+  }, [user, loginRole, router])
+
 
   return (
     

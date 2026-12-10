@@ -76,12 +76,12 @@ export const usePost = <TResponse = any, TBody = any>(
             const responseData = await postFunc(body);
             console.log('📞 postFunc returned:', responseData);
 
-            setData(responseData.data as TResponse);
+            setData(responseData as TResponse);
 
             // Determine if the API response actually represents an error
             const apiError = responseData.error || null;
             const isSuccess = responseData.status == 201 || responseData.status == 200 ||
-            responseData.data !== null;
+            responseData !== null;
 
             console.log('the data from create order', isSuccess)
 
@@ -94,10 +94,10 @@ export const usePost = <TResponse = any, TBody = any>(
             // Return 'error' explicitly in the returned object!
             return {
                 success: isSuccess,
-                data: responseData.data as TResponse,
+                data: responseData as TResponse,
                 error: apiError
             };
-        } catch (err: any) {
+        } catch (err) {
             const errorData = err?.response?.data || err.message || 'Submission failed';
             console.error('❌ Error in usePost execute:', errorData);
             console.error('❌ Full error object:', err);

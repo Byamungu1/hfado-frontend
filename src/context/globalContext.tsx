@@ -59,7 +59,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const refreshUserProfile = useCallback(async () => {
     try {
       const response = await authService.getCurrentUser();
-      const userData: User = response?.data?.data ?? response?.data;
+      const userData: User = response;
       setUser(userData);
       await SecureStore.setItemAsync(KEYS.user, JSON.stringify(userData));
     } catch (error) {

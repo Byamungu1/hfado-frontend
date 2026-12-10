@@ -33,8 +33,8 @@ export const authService = {
   },
 
   getCurrentUser: async (): Promise<any> => {
-    const userStr = await SecureStore.getItemAsync('user');
-    return userStr ? JSON.parse(userStr) : null;
+    const response = await api.get('user/me/');
+    return response.data
   },
 
   isAuthenticated: async (): Promise<boolean> => {
