@@ -1,5 +1,5 @@
 import api from '../utils/api';
-import type { ContactInquiry } from './types';
+import type { ContactInquiry } from '../interface/types';
 
 export const contactInquiryService = {
   getAll: async (): Promise<ContactInquiry[]> => {

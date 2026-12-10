@@ -1,5 +1,5 @@
 import api from '../utils/api';
-import type { Project } from './types';
+import type { Project } from '../interface/types';
 
 export const projectService = {
   getAll: async (): Promise<Project[]> => {

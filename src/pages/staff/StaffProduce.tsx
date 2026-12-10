@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { produceItemService } from '../../services'
 import { useFetch } from '../../components/hooks/useApi'
 import { useEffect } from 'react'
-import type { ProduceItem } from '../../services/types'
+import type { ProduceItem } from '../../interface/types'
 import StaffTitle from '../../components/staff/staffTitle'
 
 const StaffProduce = () => {

@@ -2,7 +2,7 @@ import { Link, useNavigate} from 'react-router-dom'
 import { aboutUsService, produceItemService, projectService } from '../services'
 import { useFetch} from '../components/hooks/useApi';
 import { useEffect } from 'react';
-import type { AboutUs, ProduceItem, Project } from '../services/types';
+import type { AboutUs, ProduceItem, Project } from '../interface/types';
 
 
 

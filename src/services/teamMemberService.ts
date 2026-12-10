@@ -1,5 +1,5 @@
 import api from '../utils/api';
-import type { TeamMember } from './types';
+import type { TeamMember } from '../interface/types';
 
 export const teamMemberService = {
   getAll: async (): Promise<TeamMember[]> => {

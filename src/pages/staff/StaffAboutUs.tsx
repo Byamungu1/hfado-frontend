@@ -4,9 +4,9 @@ import { useFetch } from '../../components/hooks/useApi'
 import { aboutUsService, departmentService } from '../../services'
 
 import { useEffect } from 'react'
-import type { AboutUs } from '../../services/types'
+import type { AboutUs } from '../../interface/types'
 import DepartmentCard from '../../components/common/DepartmentCard'
-import type { Department } from '../../services/types'
+import type { Department } from '../../interface/types'
 
 
 const StaffAboutUs = () => {

@@ -2,7 +2,7 @@ import Header from "../components/common/Header"
 import { aboutUsService, departmentService } from '../services'
 import { useFetch } from '../components/hooks/useApi'
 import { useEffect } from 'react'
-import type { AboutUs, Department } from '../services/types'
+import type { AboutUs, Department } from '../interface/types'
 import DepartmentCard from "../components/common/DepartmentCard"
 
 

@@ -1,7 +1,14 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { authService } from '../../services/authService'
 
 const StaffNavbar = () => {
   const location = useLocation()
+  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    await authService.logout()
+    navigate('/staff/login')
+  }
 
   const navItems = [
     { path: '/staff/dashboard', label: 'Dashboard' },
@@ -18,7 +25,7 @@ const StaffNavbar = () => {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center border-right-1 pr-2 border-soil-900">
             <Link to="/staff/dashboard" className="text-sm sm:text-xl font-bold">
-              HFADO STAFF
+              STAFF
             </Link>
           </div>
 
@@ -47,6 +54,12 @@ const StaffNavbar = () => {
             >
               View Site
             </Link>
+            <button
+              onClick={handleLogout}
+              className="px-4 py-2 text-xs md:text-sm bg-red-500 text-white rounded-lg font-semibold hover:bg-red-600 transition-colors"
+            >
+              Logout
+            </button>
           </div>
         </div>
       </div>

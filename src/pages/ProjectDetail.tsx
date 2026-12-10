@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { projectService, contactInquiryService } from '../services'
 import { useFetch } from '../components/hooks/useApi'
 import { useEffect } from 'react'
-import type { Project } from '../services/types'
+import type { Project } from '../interface/types'
 import FundingProgress from '../components/common/FundingProgress'
 
 const FundModal = ({ isOpen, onClose, project }: { isOpen: boolean; onClose: () => void; project: Project }) => {

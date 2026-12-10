@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { produceItemService } from '../../services'
-import type { ProduceItem, ProduceCategory, ProduceUnit, StockStatus } from '../../services/types'
+import type { ProduceItem, ProduceCategory, ProduceUnit, StockStatus } from '../../interface/types'
 import useHandleSubmit from '../../components/hooks/useHandleSubmit'
 import changeImage from '../../utils/handleImageChange'
 import { usePost } from '../../components/hooks/useApi'

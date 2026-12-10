@@ -4,7 +4,7 @@ import Header from '../components/common/Header'
 import { projectService } from '../services'
 import { useFetch } from '../components/hooks/useApi'
 import { useEffect } from 'react'
-import type { Project } from '../services/types'
+import type { Project } from '../interface/types'
 import { ProjectSkeleton } from '../components/common/Skeleton'
 
 const statusTabs = [

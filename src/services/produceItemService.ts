@@ -1,5 +1,5 @@
 import api from '../utils/api';
-import type { ProduceItem } from './types';
+import type { ProduceItem } from '../interface/types';
 
 export const produceItemService = {
   getAll: async (): Promise<ProduceItem[]> => {

@@ -1,5 +1,5 @@
 import api from '../utils/api';
-import type { Department } from './types';
+import type { Department } from '../interface/types';
 
 export const departmentService = {
   getAll: async (): Promise<Department[]> => {

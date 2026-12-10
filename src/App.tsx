@@ -10,6 +10,7 @@ import ProductDetail from './pages/ProductDetail'
 import Projects from './pages/Projects'
 import ProjectDetailPage from './pages/ProjectDetail'
 import Contact from './pages/Contact'
+import StaffLogin from './pages/StaffLogin'
 import logo from './assets/logo.png'
 import socialMedia from './components/common/SocialMedia'
 
@@ -27,7 +28,7 @@ import StaffInquiries from './pages/staff/StaffInquiries'
 
 function App() {
   return (
-    <Router>
+    
       <div className="flex flex-col min-h-screen">
         <NavBar />
         <div className="md:hidden px-4 w-full fixed top-0 py-3 left-0 text-leaf-700 flex shrink-0 items-center flex-row justify-between bg-soil-50 z-40">
@@ -56,6 +57,7 @@ function App() {
               <Route path="/projects" element={<Projects />} />
               <Route path="/projects/:id" element={<ProjectDetailPage />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/staff/login" element={<StaffLogin />} />
 
               {/* Staff routes */}
               <Route path="/staff" element={<StaffLayout />}>
@@ -75,7 +77,7 @@ function App() {
         </div>
         <Footer />
       </div>
-    </Router>
+    
   );
 }
 

@@ -7,3 +7,4 @@ export { aboutUsService} from './aboutUsService';
 export { departmentService} from './departmentService';
 export { teamMemberService} from './teamMemberService';
 export { contactUsService} from './contactUsService';
+export { authService } from './authService';

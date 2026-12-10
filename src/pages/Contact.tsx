@@ -3,7 +3,7 @@ import Header from '../components/common/Header'
 import SocialMedia from '../components/common/SocialMedia'
 import socialMedia from '../components/common/SocialMedia'
 import { contactInquiryService } from '../services'
-import type { ContactInquiry } from '../services/types'
+import type { ContactInquiry } from '../interface/types'
 
 const Contact = () => {
   const [formData, setFormData] = useState({

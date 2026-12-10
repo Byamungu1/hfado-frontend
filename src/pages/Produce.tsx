@@ -4,7 +4,7 @@ import Header from '../components/common/Header'
 import { produceItemService } from '../services'
 import { useFetch } from '../components/hooks/useApi'
 import { useEffect } from 'react'
-import type { ProduceItem } from '../services/types'
+import type { ProduceItem } from '../interface/types'
 import { ProduceSkeleton } from '../components/common/Skeleton'
 
 const StockBadge = ({stock, inStock, bigScreen = false}: 

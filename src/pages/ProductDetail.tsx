@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import { produceItemService, produceOrderService } from '../services'
 import { useFetch } from '../components/hooks/useApi'
 import { useEffect } from 'react'
-import type { ProduceItem } from '../services/types'
+import type { ProduceItem } from '../interface/types'
 
 const OrderModal = ({ isOpen, onClose, product }: {isOpen: boolean; onClose: () => void; product: ProduceItem}) => {
   const [formData, setFormData] = useState({

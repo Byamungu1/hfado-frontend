@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { aboutUsService } from '../../services'
 import { useFetch } from '../../components/hooks/useApi'
-import type { AboutUs } from '../../services/types'
+import type { AboutUs } from '../../interface/types'
 
 const EditAboutUs = () => {
   const navigate = useNavigate()

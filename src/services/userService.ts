@@ -1,5 +1,5 @@
 import api from '../utils/api';
-import type { User } from './types';
+import type { User } from '../interface/types';
 
 export const userService = {
   getAll: async (): Promise<User[]> => {
