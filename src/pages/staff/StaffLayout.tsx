@@ -2,7 +2,7 @@ import { Outlet } from 'react-router-dom'
 import StaffNavbar from '../../components/staff/StaffNavbar'
 import { useGlobalContext } from '../../context/globalContext'
 import { useRouter } from '../../router';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 
 const StaffLayout = () => {
@@ -15,13 +15,16 @@ const StaffLayout = () => {
 
 
   useEffect(()=>{
-      if (!user || loginRole !== 'staff') {
-    router.push('staff/login')
+    
+    if (user && (loginRole === 'staff' || loginRole==='admin')) {
+    router.replace('staff/dashboard/')
     return
   }
-  }, [user, loginRole, router])
 
+  router.replace('staff/login')
+  }, [user, loginRole])
 
+  
   return (
     
     <div className="min-h-screen bg-soil-50">

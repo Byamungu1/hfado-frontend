@@ -8,7 +8,8 @@ export const produceItemService = {
   },
 
   getById: async (id: number): Promise<ProduceItem> => {
-    const response = await api.get<ProduceItem>(`/produce-items/${id}/`);
+    console.log('the to be sent id', id)
+    const response = await api.get<ProduceItem>(`produce-items/${id}/`);
     return response.data;
   },
 

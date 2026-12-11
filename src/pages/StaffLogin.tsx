@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { authService } from '../services/authService'
 import { usePost } from '../components/hooks/useApi'
@@ -16,10 +16,11 @@ const StaffLogin = () => {
 
   const { execute: executeLogin, loading: loginLoading } = usePost(authService.login)
 
-  const { saveLoginRole,
+  const { user, saveLoginRole, loginRole, refetchLoginRole,
     saveSession, refreshUserProfile } = useGlobalContext()
 
     const navigate = useNavigate()
+
 
 
 

@@ -19,8 +19,9 @@ import StaffLayout from './pages/staff/StaffLayout'
 import StaffDashboard from './pages/staff/StaffDashboard'
 import StaffProduce from './pages/staff/StaffProduce'
 import AddProduce from './pages/staff/AddProduce'
+import EditProduce from './pages/staff/EditProduce'
 import StaffProjects from './pages/staff/StaffProjects'
-import AddProject from './pages/staff/AddProject'
+import AddProject from './pages/staff/EditProject'
 import StaffAboutUs from './pages/staff/StaffAboutUs'
 import EditAboutUs from './pages/staff/EditAboutUs'
 import StaffOrders from './pages/staff/StaffOrders'
@@ -65,6 +66,7 @@ function App() {
                 <Route path="dashboard" element={<StaffDashboard />} />
                 <Route path="produce" element={<StaffProduce />} />
                 <Route path="produce/add" element={<AddProduce />} />
+                <Route path="produce/:id/edit" element={<EditProduce />} />
                 <Route path="projects" element={<StaffProjects />} />
                 <Route path="projects/add" element={<AddProject />} />
                 <Route path="about-us" element={<StaffAboutUs />} />

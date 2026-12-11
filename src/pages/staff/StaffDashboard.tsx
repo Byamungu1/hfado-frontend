@@ -25,7 +25,7 @@ const StaffDashboard = () => {
       />
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {stats.map((stat) => (
           <Link
             key={stat.label}
@@ -40,8 +40,8 @@ const StaffDashboard = () => {
 
       {/* Quick Actions */}
       <div>
-        <p className="text-2xl font-bold text-soil-900 mb-4">Quick Actions</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <h2 className="text-3xl font-bold text-soil-900! mb-4">Quick Actions</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {quickActions.map((action) => (
             <Link
               key={action.label}

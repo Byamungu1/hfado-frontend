@@ -45,7 +45,7 @@ const StaffProduce = () => {
               {products?.map((product) => (
                 <tr key={product.id} className="hover:bg-soil-50"
                 onClick={() => {
-                  navigate(`staff/produce/${product.id}/edit`);
+                  navigate(`/staff/produce/${product.id}/edit`);
                 }}
                 >
                   <td className="px-6 py-4 text-sm text-soil-900">{product.name}</td>
