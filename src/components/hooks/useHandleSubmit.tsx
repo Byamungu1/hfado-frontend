@@ -2,9 +2,10 @@ import { useNavigate } from "react-router-dom"
 import { useState } from "react"
 
 const useHandleSubmit = <T,>(
-    submitFunc: (data: T) => Promise<any>,
+    submitFunc: (data: T, id?: string) => Promise<any>,
     navigationPath: string,
-    prepareData: () => T
+    prepareData: () => T,
+    update = false
 ) => {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const navigate = useNavigate()
@@ -15,7 +16,21 @@ const useHandleSubmit = <T,>(
 
 
         const dataToSend = prepareData()
-        const response = await submitFunc(dataToSend)
+
+        console.log(
+            'Handle Submit: data to send',
+            Object.fromEntries(dataToSend.entries())
+        );
+
+        const id = dataToSend.get("id"); // string | File | null
+
+        dataToSend.delete('id')
+
+        console.log('Hande Submit: Data to Send ID', id)
+
+        const response = update
+            ? await submitFunc(dataToSend, id)
+            : await submitFunc(dataToSend)
 
         console.log('Handle submit: navigation path: ', navigationPath)
 
@@ -25,7 +40,7 @@ const useHandleSubmit = <T,>(
             alert('Added successfully!')
             setIsSubmitting(false)
             navigate(navigationPath)
-            return 
+            return
         }
         setIsSubmitting(false)
         alert(response.error || 'There was an error. Please try again.')
