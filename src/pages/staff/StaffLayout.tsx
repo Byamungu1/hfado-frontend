@@ -16,11 +16,14 @@ const StaffLayout = () => {
 
   useEffect(()=>{
     
-    if (!user && (loginRole !== 'staff' && loginRole!=='admin')) {
+    if (user && (loginRole == 'staff' || loginRole!=='admin')) {
+    router.replace('staff/dashboard')
+    return
+  }else{
     router.replace('staff/login')
     return
   }
-
+    
   }, [user, loginRole])
 
   

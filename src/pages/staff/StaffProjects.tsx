@@ -47,7 +47,7 @@ const StaffProjects = () => {
               {projects?.map((project) => (
                 <tr key={project.id} className="hover:bg-soil-50"
                 onClick={() => {
-                  navigate(`staff/projects/${project.id}`);
+                  navigate(`/staff/projects/edit/${project.id}/`);
                 }}
                 >
                   <td className="px-6 py-4 text-sm text-soil-900">{project.title}</td>

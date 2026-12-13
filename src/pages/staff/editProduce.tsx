@@ -225,7 +225,7 @@ const EditProduce = () => {
                             disabled={isSubmitting}
                             className="flex-1 py-3 rounded-lg font-semibold bg-leaf-600 text-white hover:bg-leaf-700 transition-colors disabled:opacity-50"
                         >
-                            {isSubmitting ? 'Adding...' : 'Add Produce Item'}
+                            {isSubmitting ? 'Saving...' : 'Save changes'}
                         </button>
                         <Link
                             to="/staff/produce"

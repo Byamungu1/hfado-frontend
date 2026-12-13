@@ -7,7 +7,7 @@ export const projectService = {
     return response.data;
   },
 
-  getById: async (id: number): Promise<Project> => {
+  getById: async (id: string | null): Promise<Project> => {
     const response = await api.get<Project>(`/projects/${id}/`);
     return response.data;
   },
@@ -20,7 +20,7 @@ export const projectService = {
     return response.data;
   },
 
-  update: async (id: number, projectData: Partial<Project>): Promise<Project> => {
+  update: async (projectData: Partial<Project>, id: string): Promise<Project> => {
     const response = await api.put<Project>(`/projects/${id}/update/`, projectData);
     return response.data;
   },

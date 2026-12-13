@@ -21,11 +21,12 @@ import StaffProduce from './pages/staff/StaffProduce'
 import AddProduce from './pages/staff/AddProduce'
 import EditProduce from './pages/staff/editProduce'
 import StaffProjects from './pages/staff/StaffProjects'
-import AddProject from './pages/staff/EditProject'
+import AddProject from './pages/staff/AddProject'
 import StaffAboutUs from './pages/staff/StaffAboutUs'
 import EditAboutUs from './pages/staff/EditAboutUs'
 import StaffOrders from './pages/staff/StaffOrders'
 import StaffInquiries from './pages/staff/StaffInquiries'
+import EditProject from './pages/staff/EditProject'
 
 function App() {
   return (
@@ -67,6 +68,7 @@ function App() {
                 <Route path="produce" element={<StaffProduce />} />
                 <Route path="produce/add" element={<AddProduce />} />
                 <Route path="produce/edit/:id" element={<EditProduce />} />
+                <Route path="projects/edit/:id" element={<EditProject />} />
                 <Route path="projects" element={<StaffProjects />} />
                 <Route path="projects/add" element={<AddProject />} />
                 <Route path="about-us" element={<StaffAboutUs />} />

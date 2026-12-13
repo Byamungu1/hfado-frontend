@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { useState } from "react"
+import { toast } from "../ui/user-toast"
 
 const useHandleSubmit = <T,>(
     submitFunc: (data: T, id?: string) => Promise<any>,
@@ -37,13 +38,20 @@ const useHandleSubmit = <T,>(
         console.log('Handle submit REsponse', response)
 
         if (response.success) {
-            alert('Added successfully!')
+            toast(
+                {message: 'Added successfully!',
+                 description: 'Your changes will take effect shortly'
+                })
             setIsSubmitting(false)
             navigate(navigationPath)
             return
         }
         setIsSubmitting(false)
-        alert(response.error || 'There was an error. Please try again.')
+         toast(
+                {message: 'Added successfully!',
+                 description: response.error || 'There was an error. Please try again.'
+                })
+
     }
 
     return { handleSubmit, isSubmitting }
