@@ -7,7 +7,7 @@ export const produceOrderService = {
     return response.data;
   },
 
-  getById: async (id: number): Promise<ProduceOrder> => {
+  getById: async (id: string | null): Promise<ProduceOrder> => {
     const response = await api.get<ProduceOrder>(`/produce-orders/${id}/`);
     return response.data;
   },
@@ -17,8 +17,8 @@ export const produceOrderService = {
     return response.data;
   },
 
-  update: async (id: number, orderData: Partial<ProduceOrder>): Promise<ProduceOrder> => {
-    const response = await api.put<ProduceOrder>(`/produce-orders/${id}/update/`, orderData);
+  update: async (orderData: Partial<ProduceOrder>, id: string): Promise<ProduceOrder> => {
+    const response = await api.patch<ProduceOrder>(`/produce-orders/${id}/update/`, orderData);
     return response.data;
   },
 

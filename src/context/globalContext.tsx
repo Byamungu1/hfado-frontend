@@ -71,6 +71,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const saveSession = useCallback(async (access: string, refresh: string) => {
     await SecureStore.setItemAsync(KEYS.accessToken, access);
     await SecureStore.setItemAsync(KEYS.refreshToken, refresh);
+
+    console.log('Saved Credetails', await SecureStore.getItem(KEYS.accessToken))
     setToken(access);
     await refreshUserProfile();
   }, [refreshUserProfile]);

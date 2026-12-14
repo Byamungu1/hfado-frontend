@@ -27,6 +27,7 @@ import EditAboutUs from './pages/staff/EditAboutUs'
 import StaffOrders from './pages/staff/StaffOrders'
 import StaffInquiries from './pages/staff/StaffInquiries'
 import EditProject from './pages/staff/EditProject'
+import OrderDetails from './pages/staff/OrderDetail'
 
 function App() {
   return (
@@ -74,6 +75,7 @@ function App() {
                 <Route path="about-us" element={<StaffAboutUs />} />
                 <Route path="about-us/edit" element={<EditAboutUs />} />
                 <Route path="orders" element={<StaffOrders />} />
+                <Route path="orders/details/:id" element={<OrderDetails />} />
                 <Route path="inquiries" element={<StaffInquiries />} />
               </Route>
             </Routes>

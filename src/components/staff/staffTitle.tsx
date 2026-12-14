@@ -4,7 +4,7 @@ const StaffTitle = ({title, description, linkUrl, linkName}:
 {title: string, description?: string, linkUrl?: string, linkName?: string}) => {
     return (
         <div className={`${description ? 'flex-col gap-3' : 'justify-between items-center mb-6'} flex`}>
-            <p className="md:text-3xl text-xl font-bold text-soil-900">{title}</p>
+            <p className="md:text-3xl font-serif text-xl font-bold text-soil-900">{title}</p>
             {linkName && (
                 <Link
                 to={linkUrl}

@@ -48,12 +48,7 @@ const StaffNavbar = () => {
           </div>
 
           <div className="flex items-center text-nowrap space-x-4">
-            <Link
-              to="/"
-              className="px-4 py-2 text-xs md:text-sm bg-white text-leaf-600 rounded-lg font-semibold hover:bg-leaf-50 transition-colors"
-            >
-              View Site
-            </Link>
+            
             <button
               onClick={handleLogout}
               className="px-4 py-2 text-xs md:text-sm bg-red-500 text-white rounded-lg font-semibold hover:bg-red-600 transition-colors"

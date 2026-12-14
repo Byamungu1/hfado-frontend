@@ -50,16 +50,16 @@ export interface Project {
 export type OrderStatus = 'new' | 'confirmed' | 'delivered' | 'cancelled';
 
 export interface ProduceOrder {
-  id: number;
-  produce_item_id: number;
+  id?: number;
+  produce_item_id?: number;
   buyer_name: string;
   buyer_email: string;
   buyer_phone: string;
   quantity: number;
   delivery_notes: string;
   status: OrderStatus;
-  created_at: string;
-  updated_at: string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 // ContactInquiry types
