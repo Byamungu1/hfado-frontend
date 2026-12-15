@@ -56,6 +56,7 @@ export interface ProduceOrder {
   buyer_email: string;
   buyer_phone: string;
   quantity: number;
+  produce_image?: string;
   delivery_notes: string;
   status: OrderStatus;
   created_at?: string;
@@ -73,6 +74,7 @@ export interface ContactInquiry {
   inquiry_type: InquiryType;
   project_id: number | null;
   message: string;
+  project_cover_image: string | null;
   is_resolved: boolean;
   created_at: string;
 }
