@@ -17,8 +17,8 @@ export const contactInquiryService = {
     return response.data;
   },
 
-  update: async (id: number, inquiryData: Partial<ContactInquiry>): Promise<ContactInquiry> => {
-    const response = await api.put<ContactInquiry>(`/contact-inquiries/${id}/update/`, inquiryData);
+  update: async (inquiryData: Partial<ContactInquiry>, id: string): Promise<ContactInquiry> => {
+    const response = await api.patch<ContactInquiry>(`/contact-inquiries/${id}/update/`, inquiryData);
     return response.data;
   },
 

@@ -1,21 +1,36 @@
-import { useEffect } from "react"
-import { useFetch } from "../../components/hooks/useApi"
+import { useEffect, useState } from "react"
+import type { Dispatch, SetStateAction } from 'react';
+import { useFetch, useUpdate } from "../../components/hooks/useApi"
 import StaffTitle from "../../components/staff/staffTitle"
 import { contactInquiryService } from "../../services"
 import { Link } from "react-router-dom"
 import type { ContactInquiry } from "../../interface/types"
+import useHandleSubmit from "../../components/hooks/useHandleSubmit"
 
-const Inquiry = ({ inquiries, title, hasImages = false }: { inquiries: ContactInquiry[] | undefined, title: string, hasImages?: boolean }) => {
+const Inquiry = ({inquiries, fetchInquries, setFormData, title, handleSubmit, isSubmitting, hasImages = false }:
+  {
+    inquiries: ContactInquiry[] | undefined, title: string,
+    handleSubmit: (e: React.FormEvent) => Promise<void>,
+    isSubmitting: boolean, setFormData: Dispatch<SetStateAction<{
+      is_resolved: boolean,
+      inquiry_type: string,
+      id: string
+    }>>, fetchInquries: (arg: any) => Promise<boolean>, hasImages?: boolean
+  }) => {
 
   if (!inquiries?.length) return null
   return (
-    <div className="flex flex-col gap-5">
+    <div
+    className="flex flex-col gap-5">
       <h3 className="text-soil-900!">
         {title}
       </h3>
       {inquiries?.map((inquiry) => {
         return (
-          <div className={`grid text-sm md:text-base bg-soil-100 border-1 border-soil-200 p-4 shadow-md ${hasImages && 'grid-cols-[110px_1fr] grid-1'}`}>
+
+          <div 
+          key={inquiry.id}
+          className={`grid text-sm md:text-base bg-soil-100 border-1 border-soil-200 p-4 shadow-md ${hasImages && 'grid-cols-[110px_1fr] grid-1'}`}>
             {hasImages && (
               <div>
                 <img src={inquiry.project_cover_image}
@@ -24,7 +39,20 @@ const Inquiry = ({ inquiries, title, hasImages = false }: { inquiries: ContactIn
                 </img></div>
             )}
 
-            <div className="text-soil-700 flex-col flex gap-3">
+            <form
+              onSubmit={async(e) => {
+                const setData = async()=>{
+                  setFormData({
+                  is_resolved: true,
+                  id: inquiry.id.toString() as string,
+                  inquiry_type: inquiry.inquiry_type
+                })
+                }
+                await setData()
+                await handleSubmit(e)
+                fetchInquries(null)
+              }}
+              className="text-soil-700 flex-col flex gap-3">
               <div className="flex text-nowrap flex-col md:flex-row font-bold md:gap-6 gap-1">
                 <span>From: {inquiry.sender_name}</span>
                 <span>Phone: {inquiry.sender_contact}</span>
@@ -41,10 +69,12 @@ const Inquiry = ({ inquiries, title, hasImages = false }: { inquiries: ContactIn
               >{inquiry.created_at}</span>
               <span
                 className="mt-2"
-              >{!inquiry.is_resolved ? <span
+              >{!inquiry.is_resolved ? (<button
+                type="submit"
                 className="bg-leaf-200 px-4 py-2 text-lg rounded-md text-leaf-900 text-center"
-              >Resolve</span> : 'Resolved'}</span>
-            </div>
+
+              >{isSubmitting ? '...': 'Resolve'}</button> ): 'Resolved'}</span>
+            </form>
           </div>
         )
       })}
@@ -54,6 +84,30 @@ const Inquiry = ({ inquiries, title, hasImages = false }: { inquiries: ContactIn
 const StaffInquiries = () => {
   const { data: inquiries, loading, inguiriesLoading, refetch: fetchInquries } = useFetch<ContactInquiry[]>(contactInquiryService.getAll)
 
+  const [formData, setFormData] = useState({
+    is_resolved: false,
+    inquiry_type: '',
+    id: ''
+  })
+
+  const preparedFormData = () => {
+    const dataToSend = new FormData()
+
+    dataToSend.append('is_resolved', formData.is_resolved)
+    dataToSend.append('inquiry_type', formData?.inquiry_type?.toLocaleLowerCase())
+    dataToSend.append('id', formData.id)
+
+    return dataToSend
+  }
+
+  const { execute: updateInquiry } = useUpdate(contactInquiryService.update)
+
+  const { handleSubmit, isSubmitting } = useHandleSubmit(
+    updateInquiry,
+    '/staff/inquiries',
+    preparedFormData,
+    true
+  )
 
   useEffect(() => {
     fetchInquries(null)
@@ -113,22 +167,38 @@ const StaffInquiries = () => {
       <Inquiry
         title="Partnership Inquiry"
         inquiries={specialProjectInquries}
+        handleSubmit={handleSubmit}
         hasImages={true}
+        isSubmitting={isSubmitting}
+        setFormData={setFormData}
+        fetchInquries={fetchInquries}
+
       />
       <Inquiry
         title="Bulk Orders Inquiry"
         inquiries={bulkOrderInquiries}
-    
+        handleSubmit={handleSubmit}
+        isSubmitting={isSubmitting}
+        setFormData={setFormData}
+        fetchInquries={fetchInquries}
+
       />
       <Inquiry
         title="Training Request Inquiry"
         inquiries={trainingRequestInquiry}
-    
+        handleSubmit={handleSubmit}
+        isSubmitting={isSubmitting}
+        setFormData={setFormData}
+        fetchInquries={fetchInquries}
+
       />
       <Inquiry
         title="General Inquiry"
         inquiries={generalInquiries}
-    
+        handleSubmit={handleSubmit}
+        isSubmitting={isSubmitting}
+        setFormData={setFormData}
+        fetchInquries={fetchInquries}
       />
     </div>
   )
