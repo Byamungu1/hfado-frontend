@@ -1,12 +1,23 @@
 import { Link } from 'react-router-dom'
 import StaffTitle from '../../components/staff/staffTitle'
+import { useCountContext } from '../../context/useCountContext'
+import { useEffect } from 'react'
 
 const StaffDashboard = () => {
+
+  const {counts, fetchAllCounts, isLoading} = useCountContext()
+
+  useEffect(()=>{
+    fetchAllCounts()
+  }, [fetchAllCounts])
+
+  console.log('counts produce', counts.produceCounts)
+
   const stats = [
-    { label: 'Total Produce Items', value: '0', link: '/staff/produce', color: 'bg-leaf-500' },
-    { label: 'Active Projects', value: '0', link: '/staff/projects', color: 'bg-aqua-500' },
-    { label: 'Pending Orders', value: '0', link: '/staff/orders', color: 'bg-orange-500' },
-    { label: 'New Inquiries', value: '0', link: '/staff/inquiries', color: 'bg-purple-500' },
+    { label: 'Total Produce Items', value: counts.produceCounts, link: '/staff/produce', color: 'bg-leaf-500' },
+    { label: 'Active Projects', value: counts.activeProjectCounts, link: '/staff/projects', color: 'bg-aqua-500' },
+    { label: 'Pending Orders', value: counts.ordersCounts, link: '/staff/orders', color: 'bg-orange-500' },
+    { label: 'New Inquiries', value: counts.newInquirirsCounts, link: '/staff/inquiries', color: 'bg-purple-500' },
   ]
 
   const quickActions = [
@@ -32,7 +43,7 @@ const StaffDashboard = () => {
             to={stat.link}
             className={`${stat.color} text-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow`}
           >
-            <p className="text-3xl font-bold mb-2">{stat.value}</p>
+            <p className="text-3xl font-bold mb-2">{isLoading ? '...': stat.value}</p>
             <p className="text-sm opacity-90">{stat.label}</p>
           </Link>
         ))}
