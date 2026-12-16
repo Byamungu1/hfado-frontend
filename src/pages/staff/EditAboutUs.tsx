@@ -3,6 +3,85 @@ import { Link, useNavigate } from 'react-router-dom'
 import { aboutUsService } from '../../services'
 import { useFetch } from '../../components/hooks/useApi'
 import type { AboutUs } from '../../interface/types'
+import type { SetStateAction, Dispatch } from 'react'
+
+type listField = 'coreValues' | 'reinvestmentAreas' | 'revenueSources';
+
+const List = ({label, formData, field, setFormData }: { formData: AboutUs, field: listField, label: string, setFormData: Dispatch<SetStateAction<AboutUs>> }) => {
+
+  return (
+    <div className='flex-col items-start flex gap-3'>
+      <label className="block text-sm font-medium text-soil-700 mb-2">
+        {label}
+      </label>
+      {formData[field]?.map((item: string, index: number) => (
+        <div className='flex w-full gap-1'>
+          <input
+            value={item}
+            onChange={(e) => {
+              setFormData((prev) => {
+                const newFormData = { ...prev }
+
+                newFormData[field][index] = e.target.value
+
+                return newFormData
+
+              })
+
+            }}
+            className="flex-2 px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none resize-none"
+            placeholder={`Ensert ${label}`}
+          />
+
+          <div className='flex items-center gap-1'>
+            <button
+              onClick={() => {
+                setFormData((prev) => {
+                  const indexToRemove = index
+
+                  return (
+                    {
+                      ...prev,
+                      [field]: prev[field].filter((_: string, i) => i !== indexToRemove)
+                    }
+                  )
+              })
+              }}
+              className='text-xl bg-red-500 text-bold text-soil-50 text-center px-2.5 rounded-full'
+            >
+              -
+            </button>
+            <span className='text-red-500'>
+              Remove
+            </span>
+          </div>
+        </div>
+
+
+      ))}
+      <div className='flex items-center gap-2'>
+
+        <button
+          type='button'
+          className='text-2xl bg-soil-900 text-bold text-soil-50 text-center px-2 rounded-full'
+          onClick={() => setFormData({
+            ...formData,
+            [field]: [
+              ...formData[field],
+              ''
+            ]
+
+          })}
+        >
+          +
+        </button>
+        <span>Add {label}</span>
+
+
+      </div>
+    </div>
+  )
+}
 
 const EditAboutUs = () => {
   const navigate = useNavigate()
@@ -10,9 +89,10 @@ const EditAboutUs = () => {
   const { data: aboutUsData, loading, refetch: fetchAboutUsData } = useFetch<AboutUs[]>(aboutUsService.getAll)
   const aboutUs = aboutUsData?.[0]
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<AboutUs>({
     history: '',
     mission: '',
+    slug: '',
     vision: '',
     coreValues: [] as string[],
     revenueSources: [] as string[],
@@ -29,6 +109,7 @@ const EditAboutUs = () => {
         history: aboutUs.history || '',
         mission: aboutUs.mission || '',
         vision: aboutUs.vision || '',
+        slug: aboutUs.slug || '',
         coreValues: aboutUs.coreValues || [],
         revenueSources: aboutUs.revenueSources || [],
         reinvestmentAreas: aboutUs.reinvestmentAreas || []
@@ -135,44 +216,28 @@ const EditAboutUs = () => {
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-soil-700 mb-2">
-              Core Values (comma-separated)
-            </label>
-            <textarea
-              rows={3}
-              value={formData.coreValues.join(', ')}
-              onChange={(e) => handleArrayChange('coreValues', e.target.value)}
-              className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none resize-none"
-              placeholder="Value 1, Value 2, Value 3"
-            />
-          </div>
+          <List
+            formData={formData}
+            setFormData={setFormData}
+            field='coreValues'
+            label='Core Values'
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-soil-700 mb-2">
-              Revenue Sources (comma-separated)
-            </label>
-            <textarea
-              rows={3}
-              value={formData.revenueSources.join(', ')}
-              onChange={(e) => handleArrayChange('revenueSources', e.target.value)}
-              className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none resize-none"
-              placeholder="Source 1, Source 2, Source 3"
-            />
-          </div>
+          <List
+            formData={formData}
+            setFormData={setFormData}
+            field='revenueSources'
+            label='Revenue Sources'
+          />
 
-          <div>
-            <label className="block text-sm font-medium text-soil-700 mb-2">
-              Reinvestment Areas (comma-separated)
-            </label>
-            <textarea
-              rows={3}
-              value={formData.reinvestmentAreas.join(', ')}
-              onChange={(e) => handleArrayChange('reinvestmentAreas', e.target.value)}
-              className="w-full px-4 py-2 border border-soil-300 rounded-lg focus:ring-2 focus:ring-leaf-500 focus:border-transparent outline-none resize-none"
-              placeholder="Area 1, Area 2, Area 3"
-            />
-          </div>
+          <List
+            formData={formData}
+            setFormData={setFormData}
+            field='reinvestmentAreas'
+            label='Reinvestment Areas'
+          />
+
+     
 
           <div className="flex gap-4">
             <button

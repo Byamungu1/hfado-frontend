@@ -81,7 +81,7 @@ export interface ContactInquiry {
 
 // AboutUs types
 export interface AboutUs {
-  id: number;
+  id?: number;
   history: string;
   slug: string;
   mission: string;
@@ -89,8 +89,8 @@ export interface AboutUs {
   coreValues: string[];
   revenueSources: string[];
   reinvestmentAreas: string[];
-  created_at: string;
-  updated_at: string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 // Department types
