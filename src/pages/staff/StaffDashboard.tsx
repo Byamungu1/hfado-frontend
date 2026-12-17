@@ -16,6 +16,7 @@ const StaffDashboard = () => {
   const stats = [
     { label: 'Total Produce Items', value: counts.produceCounts, link: '/staff/produce', color: 'bg-leaf-500' },
     { label: 'Active Projects', value: counts.activeProjectCounts, link: '/staff/projects', color: 'bg-aqua-500' },
+    { label: 'Waiting Funding Projects', value: counts.waitingFundingProjects, link: '/staff/projects', color: 'bg-harvest-500' },
     { label: 'Pending Orders', value: counts.ordersCounts, link: '/staff/orders', color: 'bg-orange-500' },
     { label: 'New Inquiries', value: counts.newInquirirsCounts, link: '/staff/inquiries', color: 'bg-purple-500' },
   ]

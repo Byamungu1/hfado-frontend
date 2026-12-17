@@ -8,6 +8,7 @@ interface AuthContextType {
         produceCounts: number,
         ordersCounts: number,
         activeProjectCounts: number,
+        waitingFundingProjects: number,
         newInquirirsCounts: number
     },
     fetchAllCounts: () => void
@@ -20,12 +21,14 @@ export const CountContextProvider: React.FC<{ children: React.ReactNode }> = ({ 
         produceCounts: number,
         ordersCounts: number,
         activeProjectCounts: number,
+        waitingFundingProjects: number,
         newInquirirsCounts: number
 
     }>({
         produceCounts: 0,
         ordersCounts: 0,
         activeProjectCounts: 0,
+        waitingFundingProjects: 0,
         newInquirirsCounts: 0
     });
 
@@ -36,6 +39,8 @@ export const CountContextProvider: React.FC<{ children: React.ReactNode }> = ({ 
         if (isLoading) return
 
         try {
+            setIsLoading(true)
+
             const produce = await produceItemService.getAll();
             const orders = await produceOrderService.getAll();
             const projects = await projectService.getAll();
@@ -43,15 +48,22 @@ export const CountContextProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
             console.log('Counts: ', produce)
 
+            const activeProjects = projects.filter((project) => project.status === 'running')
+            const waitingFundingProjects = projects.filter((project) => project.status === 'awaiting_funding')
+            
             setCounts({
                 produceCounts: produce.length,
                 ordersCounts: orders.length,
-                activeProjectCounts: projects.length,
+                activeProjectCounts: activeProjects.length,
+                waitingFundingProjects: waitingFundingProjects.length,
                 newInquirirsCounts: inquiries.length
             })
 
         } catch (error) {
+            
             console.error('Failed to refresh the dashboard:', error);
+        }finally{
+            setIsLoading(false)
         }
     }, [isLoading]);
 
