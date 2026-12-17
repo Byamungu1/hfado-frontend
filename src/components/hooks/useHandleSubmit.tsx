@@ -6,7 +6,8 @@ const useHandleSubmit = <T,>(
     submitFunc: (data: T, id?: string) => Promise<any>,
     navigationPath: string,
     prepareData: () => T,
-    update = false
+    update = false,
+    refetchFunc: (id?: string)=> T
 ) => {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const navigate = useNavigate()
@@ -43,7 +44,12 @@ const useHandleSubmit = <T,>(
                  description: 'Your changes will take effect shortly'
                 })
             setIsSubmitting(false)
-            navigate(navigationPath)
+            
+            if (navigationPath) {
+                navigate(navigationPath)
+            } else {
+                refetchFunc(id && id)
+            }
             return
         }
         setIsSubmitting(false)
