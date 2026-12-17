@@ -95,7 +95,7 @@ export interface AboutUs {
 
 // Department types
 export interface Department {
-  id: number;
+  id?: number;
   name: string;
   slug: string;
   description: string;

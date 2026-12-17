@@ -13,17 +13,17 @@ export const departmentService = {
   },
 
   create: async (departmentData: Partial<Department>): Promise<Department> => {
-    const response = await api.post<Department>('/departments/', departmentData);
+    const response = await api.post<Department>('departments/create/', departmentData);
     return response.data;
   },
 
-  update: async (id: number, departmentData: Partial<Department>): Promise<Department> => {
-    const response = await api.put<Department>(`/departments/${id}/`, departmentData);
+  update: async (departmentData: Partial<Department>, id: string): Promise<Department> => {
+    const response = await api.patch<Department>(`/departments/${id}/update/`, departmentData);
     return response.data;
   },
 
   partialUpdate: async (id: number, departmentData: Partial<Department>): Promise<Department> => {
-    const response = await api.patch<Department>(`/departments/${id}/`, departmentData);
+    const response = await api.put<Department>(`/departments/${id}/`, departmentData);
     return response.data;
   },
 

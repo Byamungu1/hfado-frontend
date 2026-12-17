@@ -7,13 +7,14 @@ const useHandleSubmit = <T,>(
     navigationPath: string,
     prepareData: () => T,
     update = false,
-    refetchFunc: (id?: string)=> T
+    refetchFunc?: (id?: string)=> T
 ) => {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const navigate = useNavigate()
 
     const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
+        try{
+              e.preventDefault()
         setIsSubmitting(true)
 
 
@@ -57,6 +58,12 @@ const useHandleSubmit = <T,>(
                 {message: 'Added successfully!',
                  description: response.error || 'There was an error. Please try again.'
                 })
+        }catch(e){
+            console.log(e)
+        }finally{
+            setIsSubmitting(false)
+        }
+      
 
     }
 

@@ -8,7 +8,7 @@ import type { AboutUs } from '../../interface/types'
 import DepartmentCard from '../../components/common/DepartmentCard'
 import type { Department } from '../../interface/types'
 
-const List = ({list, title}) => {
+const List = ({ list, title }) => {
   return (
     (list?.length > 0) && (
       <div className="bg-soil-50 rounded-lg p-4 border border-soil-200">
@@ -62,35 +62,37 @@ const StaffAboutUs = () => {
             <h3 className="font-semibold text-soil-900! mb-2">Vision</h3>
             <p className="text-sm text-soil-600">{aboutUs?.vision}</p>
           </div>
-         <List 
-         title="Core Values"
-         list={aboutUs?.coreValues}
-         /> 
-          <List 
-          title="Revenue Sources"
-          list={aboutUs?.revenueSources}
+          <List
+            title="Core Values"
+            list={aboutUs?.coreValues}
           />
-          <List 
-          title="Reinvestment Areas"
-          list={aboutUs?.reinvestmentAreas}
+          <List
+            title="Revenue Sources"
+            list={aboutUs?.revenueSources}
+          />
+          <List
+            title="Reinvestment Areas"
+            list={aboutUs?.reinvestmentAreas}
           />
 
         </div>
 
         {departments && departments?.length > 0 && (
-          <div className="bg-soil-50 grid grid-cols-1 md:grid-cols-2 gap-4 rounded-lg p-4 border border-soil-200">
-            {departments?.map((dept) => {
-              return (
-                <DepartmentCard
-                  title={dept.name}
-                  text={dept.description}
-                  keyActivities={dept?.keyActivities || []}
-                  icon={<div>Icon</div>}
+          <div className='bg-soil-100 p-4 rounded-lg border-1 border-soil-200'>
+            <h3 className="font-semibold text-soil-900! mb-2">Deparments</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 rounded-lg">
 
-                />
-              )
-            })}
-
+              {departments?.map((dept) => {
+                return (
+                  <DepartmentCard
+                    title={dept.name}
+                    text={dept.description}
+                    keyActivities={dept?.keyActivities || []}
+              
+                  />
+                )
+              })}
+            </div>
           </div>
         )}
 
