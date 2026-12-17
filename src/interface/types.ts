@@ -64,7 +64,7 @@ export interface ProduceOrder {
 }
 
 // ContactInquiry types
-export type InquiryType = 'Partnership' | 'bulk_order' | 'general_inquiry' | 'training_request';
+export type InquiryType = 'partnership' | 'bulk_order' | 'general' | 'training' | 'funding';
 
 export interface ContactInquiry {
   id: number;

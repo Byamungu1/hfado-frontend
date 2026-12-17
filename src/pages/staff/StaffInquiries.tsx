@@ -123,11 +123,14 @@ const StaffInquiries = () => {
   ))
 
   const trainingRequestInquiry = inquiries?.filter((inquiry) => (
-    inquiry.inquiry_type === 'training_request'
+    inquiry.inquiry_type === 'training'
   ))
 
   const generalInquiries = inquiries?.filter((inquiry) => (
-    inquiry.inquiry_type === 'general_inquiry'
+    inquiry.inquiry_type === 'general'
+  ))
+  const fundingInquiries = inquiries?.filter((inquiry) => (
+    inquiry.inquiry_type === 'funding'
   ))
 
   if (!inquiries?.length) return (
@@ -164,6 +167,16 @@ const StaffInquiries = () => {
         description="Manage customer inquiries"
       />
 
+      <Inquiry
+        title="Funding Inquiry"
+        inquiries={fundingInquiries}
+        handleSubmit={handleSubmit}
+        hasImages={true}
+        isSubmitting={isSubmitting}
+        setFormData={setFormData}
+        fetchInquries={fetchInquries}
+
+      />
       <Inquiry
         title="Partnership Inquiry"
         inquiries={specialProjectInquries}

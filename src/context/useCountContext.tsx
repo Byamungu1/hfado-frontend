@@ -1,4 +1,4 @@
-import { useCallback, useState, createContext, useContext } from "react";
+import { useCallback, useState, createContext, useContext, useRef } from "react";
 
 import { contactInquiryService, produceItemService, produceOrderService, projectService } from "../services";
 
@@ -33,12 +33,13 @@ export const CountContextProvider: React.FC<{ children: React.ReactNode }> = ({ 
     });
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const isLoadingRef = useRef(false);
 
     const fetchAllCounts = useCallback(async () => {
-
-        if (isLoading) return
+        if (isLoadingRef.current) return
 
         try {
+            isLoadingRef.current = true
             setIsLoading(true)
 
             const produce = await produceItemService.getAll();
@@ -50,22 +51,25 @@ export const CountContextProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
             const activeProjects = projects.filter((project) => project.status === 'running')
             const waitingFundingProjects = projects.filter((project) => project.status === 'awaiting_funding')
-            
+
+            const newContactInquiries = inquiries.filter((inquiry)=> !inquiry.is_resolved)
+
             setCounts({
                 produceCounts: produce.length,
                 ordersCounts: orders.length,
                 activeProjectCounts: activeProjects.length,
                 waitingFundingProjects: waitingFundingProjects.length,
-                newInquirirsCounts: inquiries.length
+                newInquirirsCounts: newContactInquiries.length
             })
 
         } catch (error) {
-            
+
             console.error('Failed to refresh the dashboard:', error);
         }finally{
+            isLoadingRef.current = false
             setIsLoading(false)
         }
-    }, [isLoading]);
+    }, []);
 
 
 
